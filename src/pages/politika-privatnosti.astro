@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Politika privatnosti | UniverseDo" description="Koje podatke sajt universedo.com prikuplja, zašto i koja su vaša prava." alt="/en/privacy/">
+  <section class="page-top">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Putanja"><a href="/">Početna</a> / <span aria-current="page">Politika privatnosti</span></nav>
+      <h1>Politika privatnosti</h1>
+      <p class="lead">Kratko: sajt ne koristi kolačiće ni alate za praćenje. Podatke iz forme koristim samo da vam odgovorim.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap prose">
+      <h2>Ko obrađuje podatke</h2>
+      <p>{SITE.person}, Novi Sad, Srbija (u daljem tekstu: ja). Za sva pitanja o podacima pišite na <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      <h2>Koje podatke prikupljam</h2>
+      <ul>
+        <li><b>Forma za upit:</b> ime, telefon ili email i poruka koju napišete. Forma se šalje preko servisa Web3Forms, koji mi je prosleđuje mejlom.</li>
+        <li><b>Poziv, Viber, WhatsApp ili mejl:</b> podaci koje sami pošaljete, u aplikaciji koju izaberete.</li>
+        <li><b>Hosting:</b> sajt je na platformi Vercel, koja radi bezbednosti kratko beleži tehničke podatke o pristupu, kao što su IP adresa i vreme.</li>
+      </ul>
+      <p>Sajt ne postavlja kolačiće i ne koristi analitiku ni oglasne piksele. Demo poslastičarnice ne šalje i ne čuva ništa od onoga što upišete.</p>
+      <h2>Zašto i koliko dugo</h2>
+      <p>Podatke koristim samo da odgovorim na vaš upit i, ako sarađujemo, za ponudu i ugovor. Upite koji ne pređu u saradnju brišem najkasnije dve godine posle poslednjeg kontakta. Podatke ne prodajem i ne delim ni sa kim, osim sa servisima navedenim gore.</p>
+      <h2>Vaša prava</h2>
+      <p>Prema Zakonu o zaštiti podataka o ličnosti imate pravo da tražite uvid u svoje podatke, njihovu ispravku ili brisanje, i da povučete pristanak. Dovoljno je da mi pišete. Ako smatrate da su vaša prava povređena, možete se obratiti Povereniku za informacije od javnog značaja i zaštitu podataka o ličnosti.</p>
+      <p class="muted">Poslednja izmena: decembar 2026.</p>
+    </div>
+  </section>
+</Base>

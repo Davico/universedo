@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../data/site';
+---
+<Base lang="en" image="/og-en.png" title="Privacy policy | UniverseDo" description="What data universedo.com collects, why, and your rights." alt="/politika-privatnosti/">
+  <section class="page-top">
+    <div class="wrap">
+      <h1>Privacy policy</h1>
+      <p class="lead">In short: no cookies, no tracking. I use what you send through the form only to reply.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap prose">
+      <h2>Who is responsible</h2>
+      <p>{SITE.person}, Novi Sad, Serbia. Questions about your data: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      <h2>What is collected</h2>
+      <ul>
+        <li><b>Contact form:</b> your name, email or phone, and message, delivered to me by email through Web3Forms.</li>
+        <li><b>Email, phone or messengers:</b> whatever you choose to send.</li>
+        <li><b>Hosting:</b> the site runs on Vercel, which briefly logs technical access data such as IP address for security.</li>
+      </ul>
+      <p>The site sets no cookies and uses no analytics or ad pixels.</p>
+      <h2>Why and for how long</h2>
+      <p>Only to answer your enquiry and, if we work together, for the offer and contract. Enquiries that do not lead to a project are deleted at the latest two years after our last contact. Nothing is sold or shared beyond the services listed above.</p>
+      <h2>Your rights</h2>
+      <p>Under Serbian data protection law, which follows the GDPR, you can ask to see, correct or delete your data at any time by emailing me. You can also complain to the Serbian Commissioner for Information of Public Importance and Personal Data Protection.</p>
+      <p class="muted">Last updated: December 2026.</p>
+    </div>
+  </section>
+</Base>

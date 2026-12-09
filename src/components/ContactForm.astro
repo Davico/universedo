@@ -1,74 +1,91 @@
 ---
+// Forma šalje upit preko Web3Forms (besplatno, bez servera).
+// Ključ se dobija na web3forms.com za adresu na koju stižu upiti i upisuje u Vercel
+// kao PUBLIC_WEB3FORMS_KEY. Bez ključa forma otvara mejl sa već popunjenim tekstom.
+import { SITE } from '../data/site';
+interface Props { lang?: 'sr' | 'en' }
+const sr = (Astro.props.lang ?? 'sr') === 'sr';
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const t = sr
+  ? { name: 'Ime i prezime', contact: 'Telefon ili email', topic: 'Šta vam treba', msg: 'Ukratko o vašem poslu', msgHint: 'Npr. čime se bavite i šta bi sajt trebalo da radi. Link na Instagram ili postojeći sajt mnogo pomaže.', send: 'Pošaljite upit', sending: 'Šaljem…', ok: 'Hvala, upit je stigao. Javljam se u toku radnog dana.', fail: `Upit nije poslat. Pozovite ${SITE.phone} ili pišite na ${SITE.email}.`, missing: 'Upišite ime, kontakt i nekoliko reči o tome šta vam treba.', note: 'Podatke koristim samo da vam odgovorim.', privacy: 'Politika privatnosti', topics: ['Novi sajt', 'Online porudžbine ili zakazivanje', 'Web aplikacija ili prodavnica', 'Izmene postojećeg sajta', 'Nešto drugo'] }
+  : { name: 'Name', contact: 'Email or phone', topic: 'What do you need', msg: 'A few words about your project', msgHint: 'What you do and what the site or app should do. A link to your current site helps.', send: 'Send message', sending: 'Sending…', ok: 'Thanks, your message arrived. I reply within one working day.', fail: `Message not sent. Please email ${SITE.email}.`, missing: 'Please add your name, contact and a few words about the project.', note: 'I use your details only to reply.', privacy: 'Privacy policy', topics: ['New website', 'Web application', 'Online shop', 'Take over an existing project', 'Something else'] };
 ---
-
-<form class="contact-form">
-    <div class="form-group">
-        <input 
-            type="text" 
-            name="name" 
-            placeholder="Your Name" 
-            required
-        />
+<form class="cform" action="https://api.web3forms.com/submit" method="POST" data-key={key} data-ok={t.ok} data-fail={t.fail} data-missing={t.missing} data-sending={t.sending} data-email={SITE.email} novalidate>
+  <input type="hidden" name="access_key" value={key} />
+  <input type="hidden" name="subject" value={sr ? 'Novi upit sa universedo.com' : 'New enquiry from universedo.com/en'} />
+  <input type="hidden" name="redirect" value={`${SITE.url}${sr ? '/hvala/' : '/en/thanks/'}`} />
+  <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <div class="two">
+    <p><label for="f-name">{t.name}</label><input id="f-name" name="name" autocomplete="name" required /></p>
+    <p><label for="f-contact">{t.contact}</label><input id="f-contact" name="contact" autocomplete="email" required /></p>
+  </div>
+  <fieldset>
+    <legend>{t.topic}</legend>
+    <div class="chips">
+      {t.topics.map((x, i) => <label><input type="radio" name="topic" value={x} checked={i === 0} /><span>{x}</span></label>)}
     </div>
-    <div class="form-group">
-        <input 
-            type="email" 
-            name="email" 
-            placeholder="Your Email" 
-            required
-        />
-    </div>
-    <div class="form-group">
-        <textarea 
-            name="message" 
-            placeholder="Your Message" 
-            rows="5"
-            required
-        ></textarea>
-    </div>
-    <button type="submit" class="submit-btn">Send Message</button>
+  </fieldset>
+  <p><label for="f-msg">{t.msg}</label><textarea id="f-msg" name="message" rows="5" required aria-describedby="f-hint"></textarea><small id="f-hint">{t.msgHint}</small></p>
+  <p class="status" role="status" aria-live="polite"></p>
+  <div class="send">
+    <button class="btn" type="submit">{t.send}</button>
+    <small>{t.note} <a href={sr ? '/politika-privatnosti/' : '/en/privacy/'}>{t.privacy}</a></small>
+  </div>
 </form>
 
 <style>
-    .contact-form {
-        max-width: 600px;
-        margin: 2rem auto;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-    }
-
-    .form-group {
-        display: flex;
-    }
-
-    input, textarea {
-        width: 100%;
-        padding: 0.8rem;
-        border: 2px solid var(--color-border);
-        border-radius: 6px;
-        font-family: inherit;
-        font-size: 1rem;
-        transition: border-color 0.3s;
-    }
-
-    input:focus, textarea:focus {
-        outline: none;
-        border-color: var(--color-primary);
-    }
-
-    .submit-btn {
-        background: var(--color-primary);
-        color: white;
-        padding: 0.8rem 1.5rem;
-        border: none;
-        border-radius: 6px;
-        font-weight: 600;
-        transition: all 0.3s;
-    }
-
-    .submit-btn:hover {
-        background: var(--color-primary-dark);
-        transform: translateY(-2px);
-    }
+  .cform { display: grid; gap: 18px; }
+  .cform p { margin: 0; display: grid; gap: 6px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  label, legend { font-weight: 600; font-size: 15px; }
+  input:not([type=radio]):not([type=checkbox]), textarea { width: 100%; font: 400 17px/1.4 var(--body); color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; min-height: 50px; }
+  input:focus, textarea:focus { outline: none; border-color: var(--deep); box-shadow: 0 0 0 3px rgba(127,179,66,.35); }
+  [aria-invalid=true] { border-color: #b3261e !important; }
+  textarea { resize: vertical; }
+  small { color: var(--muted); font-size: 14px; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { margin-bottom: 8px; padding: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { font-weight: 500; cursor: pointer; }
+  .chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chips span { display: inline-block; padding: 9px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--line); background: #fff; }
+  .chips input:checked + span { background: var(--ink); color: #fff; box-shadow: none; }
+  .chips input:focus-visible + span { outline: 3px solid var(--leaf); outline-offset: 2px; }
+  .status:empty { display: none; }
+  .status { padding: 12px 14px; border-radius: 10px; background: var(--wash); font-weight: 500; }
+  .status.bad { background: #fdecea; color: #8c1d18; }
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  @media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.cform').forEach((f) => {
+    const status = f.querySelector<HTMLElement>('.status')!;
+    const btn = f.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const say = (msg: string, bad = false) => { status.textContent = msg; status.classList.toggle('bad', bad); };
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fields = ['name', 'contact', 'message'].map((n) => f.elements.namedItem(n) as HTMLInputElement);
+      fields.forEach((el) => el.setAttribute('aria-invalid', String(!el.value.trim())));
+      const empty = fields.find((el) => !el.value.trim());
+      if (empty) { say(f.dataset.missing!, true); empty.focus(); return; }
+      const data = new FormData(f);
+      if (!f.dataset.key) {
+        // nema ključa: otvori mejl sa popunjenim upitom
+        const body = `${data.get('message')}\n\n${data.get('name')}\n${data.get('contact')}\n(${data.get('topic')})`;
+        location.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent(String(data.get('subject')))}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+      btn.disabled = true; const label = btn.textContent; btn.textContent = f.dataset.sending!;
+      try {
+        const r = await fetch(f.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
+        const j = await r.json();
+        if (!j.success) throw new Error(j.message);
+        f.reset(); say(f.dataset.ok!);
+        (window as any).gtag?.('event', 'generate_lead');
+      } catch {
+        say(f.dataset.fail!, true);
+      } finally { btn.disabled = false; btn.textContent = label; }
+    });
+  });
+</script>

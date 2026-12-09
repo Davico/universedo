@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import ServiceTop from '../components/ServiceTop.astro';
+import PhoneDemo from '../components/PhoneDemo.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SERVICES, SITE } from '../data/site';
+
+const s = SERVICES[1];
+const flow = [
+  ['Kupac bira na sajtu', 'Proizvod, veličinu i ukus, ili uslugu i termin. Vidi cenu odmah i samo slobodne dane, pa ne može da poruči ono što ne stižete.'],
+  ['Vama stiže poruka', 'Na Telegram, na vaš telefon i telefone zaposlenih, sa svim detaljima i dugmadima Potvrdi i Odbij.'],
+  ['Kupac dobija potvrdu', 'Čim potvrdite, kupcu stiže mejl. Dan pre preuzimanja ili termina stiže mu podsetnik, a vama spisak za sutra.'],
+];
+const niches = [
+  ['Poslastičarnice i torte po porudžbini', 'Kupac sam slaže tortu: ukus, broj osoba, izgled, natpis i datum. Vi postavljate koliko torti dnevno primate.'],
+  ['Pekare, ketering i restorani', 'Porudžbine za proslave, slave i firme, sa minimalnim rokom i danima kada ne radite.'],
+  ['Saloni, fizioterapija, savetovanja', 'Zakazivanje termina po uslugama i zaposlenima, sa podsetnikom koji smanjuje broj ljudi koji ne dođu.'],
+  ['Servisi i majstori', 'Zahtev za termin sa opisom kvara i fotografijom, umesto deset poruka na Viberu.'],
+];
+const faq = [
+  { q: 'Zašto Telegram, a ne Viber?', a: 'Telegram dozvoljava da sajt besplatno šalje poruke sa dugmadima koja rade. Viber za to naplaćuje mesečnu pretplatu. Aplikaciju instalirate jednom, a poruke možete da primate na više telefona.' },
+  { q: 'Da li plaćam mesečnu pretplatu za sistem?', a: 'Ne. Sistem je deo vašeg sajta, na vašem hostingu. Plaćate samo hosting i domen, oko 70 € godišnje, direktno provajderu.' },
+  { q: 'Mogu li da tražim kaparu?', a: 'Možete. Posle potvrde kupac dobija IPS QR kod za uplatu iz mobilnog bankarstva, a vi označite kada je uplata stigla. Ako ne želite kaparu, isključuje se jednim podešavanjem.' },
+  { q: 'Šta ako jednog dana ne radim ili sam pun?', a: 'Pošaljete komandu u Telegramu, na primer /zatvori 24.12., i taj dan nestaje iz kalendara na sajtu. Kada dostignete broj porudžbina koji ste postavili za dan, dan se sam zatvara.' },
+  { q: 'Koliko traje izrada?', a: 'Tri do pet nedelja, zavisno od toga koliko proizvoda ili usluga imate i da li uključujemo kaparu.' },
+];
+---
+<Base
+  title="Online porudžbine i zakazivanje termina za lokalne firme | UniverseDo"
+  description="Sistem za online porudžbine i zakazivanje na vašem sajtu: kupac bira proizvod ili termin, vi potvrđujete jednim dodirom na telefonu. Bez mesečne pretplate, od 950 €."
+  jsonld={[
+    { '@type': 'Service', name: 'Online porudžbine i zakazivanje', serviceType: 'Sistem za online porudžbine i zakazivanje', provider: { '@id': `${SITE.url}/#business` }, areaServed: 'Srbija', offers: { '@type': 'Offer', price: '950', priceCurrency: 'EUR', description: 'Početna cena' } },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Početna', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: s.name, item: `${SITE.url}${s.slug}` }] },
+    { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <ServiceTop service={s} h1="Online porudžbine i zakazivanje, sa potvrdom na telefonu" lead="Prestanite da skupljate porudžbine iz poruka, poziva i komentara. Kupci poručuju ili zakazuju na sajtu, a vi sve dobijate na jednom mestu i potvrđujete jednim dodirom." />
+
+  <section class="band">
+    <div class="wrap flow-grid">
+      <div>
+        <h2>Kako radi</h2>
+        <ol class="flow" role="list">
+          {flow.map(([t, d], i) => <li><span aria-hidden="true">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}
+        </ol>
+        <p class="demo">
+          <a class="btn line" href="/demo/poslasticarnica/poruci.html">Isprobajte demo poslastičarnice</a>
+          <span class="muted">Možete da složite tortu i pošaljete porudžbinu. Ništa se stvarno ne šalje.</span>
+        </p>
+      </div>
+      <PhoneDemo />
+    </div>
+  </section>
+
+  <section class="band wash">
+    <div class="wrap">
+      <div class="head"><h2>Za koga je</h2><p>Za svaki posao gde kupac mora da izabere nešto i dan, a vi imate ograničen kapacitet.</p></div>
+      <div class="niches">
+        {niches.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><h2>Pitanja o porudžbinama i zakazivanju</h2></div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <CtaBand title="Pokazaću vam kako bi izgledalo za vaš posao" text="Pošaljite mi link na vaš Instagram ili sajt. Za nekoliko dana dobijate prvu verziju sa vašim proizvodima, bez obaveze." />
+</Base>
+<style>
+  .flow-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+  .flow { list-style: none; margin: 28px 0 32px; padding: 0; display: grid; gap: 22px; }
+  .flow li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 18px; }
+  .flow span { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--wash); color: var(--deep); font: 700 20px/1 var(--display); box-shadow: inset 0 0 0 1.5px var(--leaf); }
+  .flow h3 { margin: 8px 0 6px; }
+  .flow p { color: var(--muted); margin: 0; }
+  .demo { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .demo .muted { font-size: 15px; max-width: 34ch; }
+  .niches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 5vw, 64px); }
+  .niches div { padding: 24px 0; border-top: 1px solid var(--line); }
+  .niches p { color: var(--muted); margin: 0; }
+  @media (max-width: 900px) { .flow-grid, .niches { grid-template-columns: minmax(0, 1fr); } }
+</style>

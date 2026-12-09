@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import ServiceTop from '../components/ServiceTop.astro';
+import Projects from '../components/Projects.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SERVICES, PROJECTS, SITE } from '../data/site';
+
+const s = SERVICES[2];
+const phases = [
+  ['Procena', 'Jedan do dva razgovora i pregled onoga što već imate: procesi, sistemi partnera, podaci. Dobijate pisani plan, rokove i fiksnu cenu.'],
+  ['Izrada u fazama', 'Radim u kratkim celinama koje možete da probate. Posle svake faze vidite šta je gotovo, pre nego što krenemo dalje.'],
+  ['Puštanje i predaja', 'Postavljam aplikaciju na server, povezujem domen i plaćanje, i predajem kod i dokumentaciju. Vi ste vlasnik svega.'],
+  ['Dalji razvoj', 'Većina klijenata ostaje: Tierschutzliga osam godina, Centar Dunavski sedam. Nove funkcije dogovaramo po potrebi.'],
+];
+const faq = [
+  { q: 'Kako se formira cena?', a: 'Posle procene dobijate fiksnu cenu za dogovoreni obim. Ako u toku rada poželite nešto novo, prvo dobijate cenu za tu izmenu, pa tek onda radim.' },
+  { q: 'Sa kojim tehnologijama radite?', a: 'Najčešće Next.js, React i Astro za frontend, Laravel za backend, Shopify i Shopware za prodavnice, a servere na AWS-u ili Hetzneru, u Docker-u. Biram ono što je najjednostavnije za održavanje vašeg projekta, ne ono što je trenutno u modi.' },
+  { q: 'Možete li da preuzmete postojeći projekat?', a: 'Da. Prvo pregledam kod i infrastrukturu i kažem vam iskreno u kakvom je stanju, šta je hitno, a šta može da čeka.' },
+  { q: 'Radite li sa firmama iz inostranstva?', a: 'Da, na engleskom, a sastanke mogu da vodim i na nemačkom. Najduža saradnja mi je sa fondacijom iz Nemačke.' },
+];
+---
+<Base
+  title="Izrada web aplikacija i online prodavnica | UniverseDo, Novi Sad"
+  description="Web aplikacije, online prodavnice i integracije sa sistemima partnera i plaćanjem karticom. Procena i fiksna cena pre početka. Next.js, Laravel, Shopify, AWS."
+  jsonld={[
+    { '@type': 'Service', name: 'Izrada web aplikacija i online prodavnica', serviceType: 'Razvoj web aplikacija', provider: { '@id': `${SITE.url}/#business` }, areaServed: ['Srbija', 'Evropa'] },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Početna', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: s.name, item: `${SITE.url}${s.slug}` }] },
+    { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <ServiceTop service={s} h1="Web aplikacije i online prodavnice po meri" lead="Kada vaš posao ima proces koji sajt ne može da pokrije: kupovina sa plaćanjem karticom, povezivanje sa sistemima partnera, portal za klijente ili prodavnica sa hiljadu proizvoda." />
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><h2>Projekti ove vrste</h2><p>Aplikacije koje rade svaki dan, sa pravim kupcima i pravim novcem.</p></div>
+      <Projects items={PROJECTS.filter((p) => ['uporedi', 'tierschutzliga', 'lokai'].includes(p.id))} full />
+    </div>
+  </section>
+
+  <section class="band wash">
+    <div class="wrap">
+      <div class="head"><h2>Kako radim veće projekte</h2></div>
+      <ol class="phases" role="list">
+        {phases.map(([t, d], i) => <li><span aria-hidden="true">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><h2>Pitanja o većim projektima</h2></div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <CtaBand title="Opišite mi šta treba da radi" text="Dovoljno je nekoliko rečenica. Javiću se sa pitanjima i predlogom za prvi razgovor." />
+</Base>
+<style>
+  .phases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  .phases span { display: block; font: 700 44px/1 var(--display); color: var(--leaf); margin-bottom: 14px; }
+  .phases p { color: var(--muted); font-size: 16px; }
+  @media (max-width: 960px) { .phases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .phases { grid-template-columns: minmax(0, 1fr); } }
+</style>

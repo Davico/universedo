@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Hvala, upit je stigao | UniverseDo" description="Upit je poslat." noindex>
+  <section class="page-top">
+    <div class="wrap">
+      <h1>Hvala, upit je stigao</h1>
+      <p class="lead">Javljam se u toku radnog dana. Ako je hitno, pozovite <a href={SITE.phoneHref}>{SITE.phone}</a>.</p>
+      <div class="actions"><a class="btn" href="/reference/">Pogledajte reference</a><a class="btn line" href="/">Početna</a></div>
+    </div>
+  </section>
+</Base>

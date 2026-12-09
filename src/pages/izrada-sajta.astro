@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import ServiceTop from '../components/ServiceTop.astro';
+import Projects from '../components/Projects.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SERVICES, PROJECTS, FAQ_GENERAL, SITE } from '../data/site';
+
+const s = SERVICES[0];
+const faq = [
+  FAQ_GENERAL[1], FAQ_GENERAL[2], FAQ_GENERAL[4],
+  { q: 'Mogu li da prebacim postojeći sajt kod vas?', a: 'Da. Pregledam postojeći sajt, sačuvamo ono što radi i preusmerimo stare adrese na nove, da ne izgubite pozicije na Google-u.' },
+  { q: 'Da li mi treba sajt ako imam Instagram?', a: 'Instagram je odličan za ljude koji vas već prate. Sajt je za one koji vas tek traže na Google-u, a Google ne prikazuje Instagram objave kada neko kuca „frizer Liman“ ili „torte po porudžbini Novi Sad“.' },
+];
+const jobs = [
+  ['Da vas pronađu', 'Kada neko u Novom Sadu traži ono što radite, sajt i Google profil treba da se pojave. Zato svaka strana ima jasan naslov, opis i adresu, i otvara se za manje od dve sekunde na telefonu.'],
+  ['Da vam veruju', 'Prave fotografije, iskustva klijenata, cene ili bar okvir cena, i ime osobe sa kojom će razgovarati. Ljudi ne zovu firmu o kojoj ništa ne znaju.'],
+  ['Da vam se jave', 'Dugme za poziv, Viber i WhatsApp vidljivo na svakoj strani, i kratka forma za one koji ne vole da zovu. Svaki upit stiže vama, ne meni.'],
+];
+---
+<Base
+  title="Izrada sajta za firme u Novom Sadu, od 450 € | UniverseDo"
+  description="Izrada sajta za lokalne firme u Novom Sadu: do 5 strana, tekstovi, SEO osnova i Google Business profil. Fiksna cena od 450 €, domen i hosting na vaše ime."
+  jsonld={[
+    { '@type': 'Service', name: 'Izrada sajta za firme', serviceType: 'Izrada sajta', provider: { '@id': `${SITE.url}/#business` }, areaServed: 'Novi Sad', offers: { '@type': 'Offer', price: '450', priceCurrency: 'EUR', description: 'Početna cena' } },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Početna', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: s.name, item: `${SITE.url}${s.slug}` }] },
+    { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <ServiceTop service={s} h1="Izrada sajta za vašu firmu u Novom Sadu" lead="Sajt koji jasno kaže šta radite, gde ste i kako da vas kontaktiraju. Tekstove pišem ja, posle razgovora sa vama, a vi samo potvrđujete." />
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><h2>Sajt ima tri posla</h2><p>Sve ostalo je ukras. Kada je sajt gotov, proveravam da radi sva tri.</p></div>
+      <div class="jobs">
+        {jobs.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band wash">
+    <div class="wrap split">
+      <div>
+        <h2>Šta dobijate, konkretno</h2>
+        <p class="lead">Za većinu lokalnih firmi pet strana je dovoljno. Ako treba više, dogovaramo pre početka, ne usput.</p>
+      </div>
+      <ul class="checks big">
+        <li>Početna, usluge ili ponuda, o vama, galerija ili reference, kontakt</li>
+        <li>Tekstovi napisani za vaše kupce, ne za programere</li>
+        <li>Dugmad za poziv, Viber i WhatsApp, forma za upit i mapa</li>
+        <li>Brzo učitavanje, prilagođeno telefonu, sigurna veza (https)</li>
+        <li>Naslovi, opisi i strukturirani podaci za Google, mapa sajta</li>
+        <li>Podešen Google Business profil, sa linkom ka sajtu</li>
+        <li>Politika privatnosti u skladu sa zakonom o zaštiti podataka</li>
+        <li>Domen i hosting na vaše ime, oko 70 € godišnje direktno provajderu</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><h2>Sajtovi koje sam radio za lokalne firme</h2></div>
+      <Projects items={PROJECTS.filter((p) => ['dunavski', 'anacikos'].includes(p.id))} />
+    </div>
+  </section>
+
+  <section class="band wash">
+    <div class="wrap">
+      <div class="head"><h2>Pitanja o izradi sajta</h2></div>
+      <Faq items={faq} />
+      <p class="more">Treba vam i online porudžbina ili zakazivanje termina? Pogledajte <a href="/porudzbine-i-zakazivanje/">online porudžbine i zakazivanje</a>.</p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+<style>
+  .jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 48px); }
+  .jobs div { border-top: 3px solid var(--leaf); padding-top: 18px; }
+  .jobs h3 { font-size: 26px; }
+  .jobs p { color: var(--muted); }
+  .checks.big { font-size: 18px; gap: 14px; }
+  .more { margin-top: 24px; color: var(--muted); }
+  @media (max-width: 860px) { .jobs { grid-template-columns: minmax(0, 1fr); } }
+</style>

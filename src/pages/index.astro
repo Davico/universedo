@@ -1,23 +1,185 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Navigation from '../components/Navigation.astro';
-import Hero from '../components/Hero.astro';
-import Benefits from '../components/Benefits.astro';
-import Packages from '../components/Packages.astro';
-import AboutUs from '../components/AboutUs.astro';
+import Base from '../layouts/Base.astro';
+import PhoneDemo from '../components/PhoneDemo.astro';
+import Projects from '../components/Projects.astro';
 import Testimonials from '../components/Testimonials.astro';
-import Footer from '../components/Footer.astro';
----
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { SERVICES, PROJECTS, FAQ_GENERAL, SITE } from '../data/site';
 
-<Layout 
-    title="UniverseDo - Professional Websites for Coaches & Wellness Pros"
-    description="Transform your coaching or wellness business with a professional website. Fast delivery, affordable packages, results-driven design. Book your free strategy call today."
+const faq = FAQ_GENERAL.slice(0, 5);
+const steps = [
+  ['Razgovor', 'Pola sata, uživo u Novom Sadu ili telefonom. Pričamo o vašem poslu, kupcima i o tome šta sajt treba da radi umesto vas. Besplatno.'],
+  ['Predlog za vaš posao', 'Za tri do pet dana dobijate prvu verziju početne strane, sa vašim imenom, ponudom i fotografijama, i pisanu ponudu sa fiksnom cenom. Ako vam se ne dopadne, ne dugujete ništa.'],
+  ['Izrada', 'Pišem tekstove, pravim sajt i povezujem domen, Google profil i obaveštenja. Vi pregledate i odobravate, bez tehničkih detalja.'],
+  ['Posle puštanja', 'Sajt je vaš. Ostajem dostupan za izmene i proveravam da forme i porudžbine rade.'],
+];
+const pains = [
+  ['Porudžbine stižu na Instagram, Viber i telefon', 'pa nešto uvek promakne. Online porudžbina ih skuplja na jedno mesto i javlja vam na telefon.'],
+  ['Ljudi vas traže na Google-u', 'a nalaze konkurenciju koja ima sajt i Google profil. To se rešava sajtom koji Google razume.'],
+  ['Imate sajt, ali ne znate da li radi', 'za vas. Novi sajt ima jedan cilj: da vam se ljudi jave, sa jasnim dugmetom na svakoj strani.'],
+];
+---
+<Base
+  title="Izrada sajtova Novi Sad: sajtovi i online porudžbine | UniverseDo"
+  description="Izrada sajtova za firme u Novom Sadu: jasan sajt, online porudžbine i zakazivanje sa obaveštenjem na telefon. 15+ godina iskustva, fiksne cene, domen na vaše ime."
+  alt="/en/"
+  jsonld={[
+    { '@type': 'WebSite', '@id': `${SITE.url}/#site`, url: `${SITE.url}/`, name: 'UniverseDo', inLanguage: 'sr-Latn' },
+    { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
 >
-    <Navigation />
-    <Hero />
-    <Benefits />
-    <Packages />
-    <AboutUs />
-    <Testimonials/>
-    <Footer />
-</Layout>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="copy">
+        <h1>Izrada sajtova koji vam donose upite i porudžbine</h1>
+        <p class="lead">Ja sam David, web developer iz Novog Sada sa više od 15 godina iskustva. Pravim sajtove za lokalne firme: jasno pokažu šta radite, kupcima je lako da vam se jave, a porudžbine i rezervacije stižu vam pravo na telefon.</p>
+        <div class="actions">
+          <a class="btn" href="/kontakt/">Zakažite besplatan razgovor</a>
+          <a class="btn line" href="/reference/">Pogledajte reference</a>
+        </div>
+        <ul class="facts" role="list">
+          <li><b>15+ godina</b> izrade sajtova i aplikacija</li>
+          <li><b>8 godina</b> sa istim klijentom iz Nemačke</li>
+          <li><b>Vaše ime</b> na domenu, hostingu i kodu</li>
+        </ul>
+      </div>
+      <PhoneDemo />
+    </div>
+  </section>
+
+  <section class="band pains" aria-labelledby="p-t">
+    <div class="wrap">
+      <h2 id="p-t" class="sr">Problemi koje rešavam</h2>
+      <ul class="pain-list" role="list">
+        {pains.map(([a, b]) => <li><b>{a}</b> {b}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band wash" id="usluge" aria-labelledby="u-t">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="u-t">Šta mogu da uradim za vas</h2>
+        <p>Tri vrste posla, sa cenom unapred. Ne prodajem ništa što vam ne treba.</p>
+      </div>
+      <div class="svc">
+        {SERVICES.map((s) => (
+          <a class="svc-row" href={s.slug}>
+            <h3>{s.name}</h3>
+            <div>
+              <p>{s.short}</p>
+              <p class="for">{s.forWhom}</p>
+            </div>
+            <div class="price"><b>{s.price}</b><span>{s.priceNote}</span><span class="more">Detaljnije <Icon name="arrow" size={18} /></span></div>
+          </a>
+        ))}
+      </div>
+      <p class="demo-link">Želite da vidite kako izgleda online porudžbina? <a href="/demo/poslasticarnica/index.html">Isprobajte demo poslastičarnice</a>, sve radi osim slanja.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="k-t">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="k-t">Prvo vidite svoj sajt, pa odlučite</h2>
+        <p>Ne morate da zamišljate kako će izgledati. Pre nego što bilo šta platite, dobijate prvu verziju sa svojim sadržajem.</p>
+      </div>
+      <ol class="steps" role="list">
+        {steps.map(([t, d], i) => (
+          <li><span class="n" aria-hidden="true">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band wash" aria-labelledby="r-t">
+    <div class="wrap">
+      <div class="head row">
+        <div>
+          <h2 id="r-t">Neki od klijenata</h2>
+          <p>Od lokalnog centra za fizioterapiju do fondacije u Nemačkoj. Većina sa mnom radi godinama.</p>
+        </div>
+        <a class="btn line" href="/reference/">Sve reference</a>
+      </div>
+      <Projects items={PROJECTS.slice(0, 3)} />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="t-t">
+    <div class="wrap">
+      <div class="head"><h2 id="t-t">Šta kažu klijenti</h2></div>
+      <Testimonials />
+    </div>
+  </section>
+
+  <section class="band wash" aria-labelledby="o-t">
+    <div class="wrap split">
+      <div>
+        <h2 id="o-t">Sajt je vaš, ne moj</h2>
+        <p class="lead">Mnogi vlasnici firmi tek kada promene programera shvate da im domen ili sajt ne pripada. Kod mene je od prvog dana sve na vaše ime.</p>
+      </div>
+      <ul class="checks big">
+        <li>Domen i hosting otvaramo na vašem nalogu, račune plaćate direktno provajderu</li>
+        <li>Dobijate kompletan kod sajta i sve pristupe</li>
+        <li>Nema mesečne kirije za sajt. Podrška je opcija, ne obaveza</li>
+        <li>Pisana ponuda sa fiksnom cenom pre početka rada</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="f-t">
+    <div class="wrap">
+      <div class="head"><h2 id="f-t">Česta pitanja</h2></div>
+      <Faq items={faq} />
+      <p class="faq-more">Više o cenama i podršci na stranici <a href="/cene/">Cene</a>.</p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero { background: linear-gradient(180deg, var(--wash) 0%, #fff 100%); padding-block: clamp(40px, 6vw, 88px) clamp(48px, 6vw, 80px); overflow: hidden; }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .hero h1 { max-width: 13ch; }
+  .lead { margin-bottom: 28px; }
+  .facts { list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border-top: 1px solid var(--line); padding-top: 20px; font-size: 15px; color: var(--muted); }
+  .facts b { display: block; color: var(--ink); font: 700 22px/1.2 var(--display); letter-spacing: -0.01em; }
+  @media (max-width: 960px) { .hero-in { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { .facts { grid-template-columns: minmax(0, 1fr); gap: 10px; } .facts b { display: inline; font-size: 18px; } }
+
+  .pains { padding-block: clamp(40px, 5vw, 64px); }
+  .pain-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 48px); }
+  .pain-list li { color: var(--muted); font-size: 17px; border-left: 3px solid var(--leaf); padding-left: 18px; }
+  .pain-list b { display: block; color: var(--ink); font: 700 21px/1.25 var(--display); letter-spacing: -0.01em; margin-bottom: 6px; }
+  @media (max-width: 860px) { .pain-list { grid-template-columns: minmax(0, 1fr); } }
+
+  .svc { border-top: 1.5px solid var(--ink); }
+  .svc-row { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr) minmax(0, .6fr); gap: 16px clamp(20px, 4vw, 56px); padding: 30px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  .svc-row:hover h3 { color: var(--deep); }
+  .svc-row h3 { font-size: clamp(24px, 2.4vw, 30px); margin: 0; }
+  .svc-row p { margin: 0 0 8px; color: var(--muted); }
+  .svc-row .for { font-size: 15px; }
+  .price { display: grid; gap: 2px; align-content: start; }
+  .price b { font: 700 26px/1.1 var(--display); }
+  .price span { font-size: 14px; color: var(--muted); }
+  .price .more { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 16px; color: var(--deep); }
+  .demo-link { margin: 28px 0 0; color: var(--muted); }
+  @media (max-width: 860px) { .svc-row { grid-template-columns: minmax(0, 1fr); } }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; counter-reset: s; }
+  .steps li { position: relative; padding-top: 64px; }
+  .steps .n { position: absolute; top: 0; left: 0; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 700 20px/1 var(--display); background: var(--wash); color: var(--deep); box-shadow: inset 0 0 0 1.5px var(--leaf); }
+  .steps li:not(:last-child)::after { content: ''; position: absolute; top: 22px; left: 56px; right: -16px; height: 1.5px; background: var(--line); }
+  .steps li:nth-child(2) .n { background: var(--deep); color: #fff; box-shadow: none; }
+  .steps p { color: var(--muted); font-size: 16px; }
+  @media (max-width: 960px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .steps li::after { display: none; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+
+  .head.row { max-width: none; display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+  .head.row > div { max-width: 640px; }
+  .checks.big { font-size: 18px; gap: 16px; }
+  .faq-more { margin-top: 24px; color: var(--muted); }
+</style>

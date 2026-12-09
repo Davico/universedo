@@ -1,0 +1,14 @@
+---
+interface Props { name: 'phone' | 'chat' | 'mail' | 'arrow' | 'pin' | 'clock' | 'ext'; size?: number }
+const { name, size = 20 } = Astro.props;
+const paths: Record<string, string> = {
+  phone: '<path d="M6.6 3.5h2.6l1.4 3.6-1.8 1.2a11 11 0 0 0 5 5l1.2-1.8 3.6 1.4v2.6A2 2 0 0 1 16.5 17.5 13.5 13.5 0 0 1 4.5 5.5a2 2 0 0 1 2.1-2z"/>',
+  chat: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h9A2.5 2.5 0 0 1 18 5.5v6a2.5 2.5 0 0 1-2.5 2.5H10l-4 3.5V14h0a2.5 2.5 0 0 1-2-2.5z"/><path d="M8 7.5h6M8 10.5h4"/>',
+  mail: '<rect x="3" y="5" width="16" height="12" rx="2"/><path d="M3.5 6l7.5 6 7.5-6"/>',
+  arrow: '<path d="M4 11h13M12 6l5 5-5 5"/>',
+  pin: '<path d="M11 19s6-5.4 6-10a6 6 0 0 0-12 0c0 4.6 6 10 6 10z"/><circle cx="11" cy="9" r="2.2"/>',
+  clock: '<circle cx="11" cy="11" r="8"/><path d="M11 6.5V11l3 2"/>',
+  ext: '<path d="M9 5H5v12h12v-4M12 4h6v6M18 4l-8 8"/>',
+};
+---
+<svg width={size} height={size} viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={paths[name]} />
