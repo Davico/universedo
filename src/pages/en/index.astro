@@ -1,0 +1,131 @@
+---
+import Base from '../../layouts/Base.astro';
+import Projects from '../../components/Projects.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE, years } from '../../data/site';
+
+const en = {
+  uporedi: { client: 'IFS insurance agency', place: 'Novi Sad, Serbia', kind: 'Web app with online payments', summary: 'Customers compare offers from eight insurers and buy travel insurance online. The policy arrives by email within minutes. I built the full purchase flow, the insurer API and bank payment integrations, and the Docker infrastructure.' },
+  tierschutzliga: { client: 'Tierschutzliga Stiftung', place: 'Germany', kind: 'Long-term technical partner', years: '8 years', summary: 'An animal welfare foundation running three shelters. I look after all of their technology: the website (moved from WordPress to Next.js and Prismic), the iOS and Android app, the online shop with its Shopware 5 to 6 migration, and AWS.' },
+  dunavski: { client: 'Physiotherapy and massage centre', place: 'Novi Sad, Serbia', kind: 'Websites with booking', years: '7 years', summary: 'Several websites for a physiotherapy centre, with services, courses and appointment booking, plus ongoing maintenance.' },
+  anacikos: { client: 'Psychologist and career coach', place: 'Novi Sad, Serbia', kind: 'Coaching website', summary: 'A conversion-focused site for a coaching practice: programmes, packages with prices, free consultation booking and structured data.' },
+  lokai: { client: 'Bracelet brand', place: 'USA', kind: 'E-commerce', summary: 'Front-end development on the Shopify store of a US bracelet brand with licensed collections and a membership club.' },
+};
+const services = [
+  ['Websites', 'Fast, accessible marketing sites and content platforms that rank and convert. Astro or Next.js, with a CMS your team can actually use.'],
+  ['Web applications', 'Purchase flows, customer portals, integrations with partner APIs and payment providers. Next.js and React on the front, Laravel or Node on the back.'],
+  ['Long-term technical partner', 'For organisations without an in-house team: I own the website, apps, shop and servers, and stay reachable. Two of my clients have been with me for 7 and 8 years.'],
+];
+const how = [
+  ['Fixed quotes', 'After a short call you get a written scope and a fixed price. Changes are quoted before I start them.'],
+  ['Direct line', 'You talk to the person who writes the code. No account managers, no hand-offs.'],
+  ['Your timezone', 'Central European Time. Meetings in English or German.'],
+  ['You own it', 'Code, accounts, domains and documentation are yours from day one.'],
+];
+---
+<Base
+  lang="en"
+  image="/og-en.png"
+  alt="/"
+  title="Senior web developer in Serbia: websites and web apps | UniverseDo"
+  description={`Senior web developer in Novi Sad, Serbia, with ${years}+ years of experience. Websites, web applications and long-term technical partnership for companies and non-profits in Europe.`}
+  jsonld={[{ '@type': 'WebSite', '@id': `${SITE.url}/en/#site`, url: `${SITE.url}/en/`, name: 'UniverseDo', inLanguage: 'en' }]}
+>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <h1>Websites and web apps, built and looked after by one senior developer</h1>
+        <p class="lead">I'm David Cikos, a web developer in Novi Sad, Serbia, with {years}+ years of experience. Companies and non-profits in Germany, the US and Serbia work with me directly, often for years.</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Get in touch</a>
+          <a class="btn line" href="#work">See my work</a>
+        </div>
+      </div>
+      <figure class="hq">
+        <blockquote><p>One of the most trustworthy developers we have collaborated with. Please do not hesitate to hire David - he will execute and deliver.</p></blockquote>
+        <figcaption><img src="/marc_testimonial.jpeg" alt="" width="44" height="44" /><span><b>Marc Petersen</b>CEO/CTO, Raisenext</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="services" aria-labelledby="s-t">
+    <div class="wrap">
+      <div class="head"><h2 id="s-t">What I do</h2></div>
+      <div class="svc">
+        {services.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band wash" id="work" aria-labelledby="w-t">
+    <div class="wrap">
+      <div class="head"><h2 id="w-t">Selected work</h2><p>From a local physiotherapy centre to a German foundation. Most clients stay for years.</p></div>
+      <Projects lang="en" en={en} />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="t-t">
+    <div class="wrap">
+      <div class="head"><h2 id="t-t">What clients say</h2></div>
+      <Testimonials lang="en" />
+    </div>
+  </section>
+
+  <section class="band wash" id="about" aria-labelledby="a-t">
+    <div class="wrap split">
+      <div class="prose">
+        <h2 id="a-t">About me</h2>
+        <p>I started in graphic engineering and design and have been building for the web for {years} years. Most of that time has been spent with clients abroad, the longest being eight years as the technical partner of a German animal welfare foundation.</p>
+        <p>I care about software that saves people time and brings them customers. That usually means fewer moving parts, clear code, and being reachable after launch.</p>
+        <p class="muted">Next.js, React, Astro, TypeScript, Laravel, WordPress, Shopify, Shopware, AWS, Docker.</p>
+      </div>
+      <ul class="how" role="list">
+        {how.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="contact" aria-labelledby="c-t">
+    <div class="wrap contact">
+      <div>
+        <h2 id="c-t">Tell me about your project</h2>
+        <p class="lead">A few sentences are enough. I reply within one working day with questions or a time for a call.</p>
+        <ul class="list" role="list">
+          <li><a href={`mailto:${SITE.email}`}><Icon name="mail" /> {SITE.email}</a></li>
+          <li><a href={SITE.whatsapp} rel="noopener"><Icon name="chat" /> WhatsApp {SITE.phone}</a></li>
+          <li><span><Icon name="pin" /> Novi Sad, Serbia (CET)</span></li>
+        </ul>
+      </div>
+      <div class="formbox"><ContactForm lang="en" /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { background: linear-gradient(180deg, var(--wash), #fff); padding-block: clamp(48px, 7vw, 96px); }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .hero h1 { max-width: 15ch; font-size: clamp(38px, 5.4vw, 66px); }
+  .lead { margin-bottom: 28px; }
+  .hq { margin: 0; background: var(--ink); color: #eef3ea; border-radius: var(--r); padding: 30px; }
+  .hq blockquote { margin: 0 0 22px; }
+  .hq p { font: 500 22px/1.35 var(--display); margin: 0; }
+  .hq p::before { content: '“'; } .hq p::after { content: '”'; }
+  .hq figcaption { display: flex; gap: 12px; align-items: center; color: #a9b5ac; font-size: 14px; }
+  .hq img { border-radius: 50%; width: 44px; height: 44px; }
+  .hq b { display: block; color: #fff; }
+  .svc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 48px); }
+  .svc div { border-top: 3px solid var(--leaf); padding-top: 18px; }
+  .svc h3 { font-size: 26px; }
+  .svc p { color: var(--muted); }
+  .how { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .how p { color: var(--muted); margin: 0; font-size: 16px; }
+  .contact { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+  .list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .list li { border-bottom: 1px solid var(--line); }
+  .list a, .list span { display: flex; align-items: center; gap: 12px; padding: 14px 0; color: var(--ink); text-decoration: none; }
+  .list span { color: var(--muted); }
+  .formbox { background: var(--wash); border-radius: var(--r); padding: clamp(22px, 4vw, 40px); }
+  @media (max-width: 900px) { .hero-in, .svc, .contact { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { .how { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ContactBar from '../components/ContactBar.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: 'sr' | 'en';
+  /** putanja stranice na drugom jeziku, ako postoji */
+  alt?: string;
+  image?: string;
+  jsonld?: object[];
+  noindex?: boolean;
+}
+
+const { title, description, lang = 'sr', alt, image = '/og.png', jsonld = [], noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const altUrl = alt ? new URL(alt, SITE.url).href : null;
+const srUrl = lang === 'sr' ? canonical : altUrl;
+const enUrl = lang === 'en' ? canonical : altUrl;
+const ogImage = new URL(image, SITE.url).href;
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE.url}/#business`,
+  name: SITE.brand,
+  url: `${SITE.url}/`,
+  logo: `${SITE.url}/icon-512.png`,
+  image: `${SITE.url}/og.png`,
+  description: lang === 'sr'
+    ? 'Izrada sajtova, online porudžbina, zakazivanja i web aplikacija za firme u Novom Sadu i Srbiji.'
+    : 'Websites, ordering and booking systems, and web applications, built by a senior developer in Novi Sad, Serbia.',
+  telephone: SITE.phone.replace(/\s/g, ''),
+  email: SITE.email,
+  address: { '@type': 'PostalAddress', addressLocality: 'Novi Sad', addressCountry: 'RS' },
+  areaServed: [{ '@type': 'City', name: 'Novi Sad' }, { '@type': 'Country', name: 'Serbia' }],
+  priceRange: '€€',
+  founder: { '@type': 'Person', '@id': `${SITE.url}/#david`, name: SITE.person, jobTitle: 'Web developer', sameAs: [SITE.github] },
+  knowsLanguage: ['sr', 'en', 'de'],
+};
+---
+<!doctype html>
+<html lang={lang === 'sr' ? 'sr-Latn' : 'en'}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
+  {srUrl && enUrl && <link rel="alternate" hreflang="sr" href={srUrl} />}
+  {srUrl && enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
+  {srUrl && enUrl && <link rel="alternate" hreflang="x-default" href={srUrl} />}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.brand} />
+  <meta property="og:locale" content={lang === 'sr' ? 'sr_RS' : 'en_US'} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="google-site-verification" content="dAKR9xgpRtiMejb2BfXKI9EirhLb0isxnYSQWWgCuCU" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <script type="application/ld+json" set:html={JSON.stringify(business)} />
+  {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...j })} />)}
+</head>
+<body>
+  <a class="skip" href="#main">{lang === 'sr' ? 'Preskoči na sadržaj' : 'Skip to content'}</a>
+  <Header lang={lang} alt={alt} />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer lang={lang} alt={alt} />
+  <ContactBar lang={lang} />
+</body>
+</html>

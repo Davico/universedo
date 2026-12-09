@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SERVICES, SUPPORT, FAQ_GENERAL, SITE } from '../data/site';
+
+const faq = [
+  FAQ_GENERAL[0], FAQ_GENERAL[3], FAQ_GENERAL[5],
+  { q: 'Kako se plaća?', a: 'Polovina pri potpisivanju ponude, ostatak kada je sajt gotov i pre nego što ga pustimo. Za veće projekte plaćanje se deli po fazama.' },
+  { q: 'Šta ako mi se predlog ne dopadne?', a: 'Ne plaćate ništa. Prva verzija početne strane služi upravo tome da pre plaćanja vidite kako bi vaš sajt izgledao.' },
+];
+const fees = [
+  ['Hosting (npr. unlimited.rs, paket START)', 'oko 50 € godišnje'],
+  ['Domen .rs', 'oko 20 € godišnje'],
+  ['Domen .com', 'oko 16 € godišnje'],
+  ['Telegram obaveštenja', 'besplatno'],
+];
+---
+<Base
+  title="Cene izrade sajta i podrške | UniverseDo, Novi Sad"
+  description="Cene izrade sajta: sajt za firmu od 450 €, online porudžbine i zakazivanje od 950 €, web aplikacije po proceni. Godišnje partnerstvo 240 €. Bez skrivenih troškova."
+  jsonld={[
+    { '@type': 'OfferCatalog', name: 'Cene usluga', itemListElement: SERVICES.filter((s) => /\d/.test(s.price)).map((s) => ({ '@type': 'Offer', name: s.name, price: s.price.replace(/[^0-9]/g, ''), priceCurrency: 'EUR', url: `${SITE.url}${s.slug}`, seller: { '@id': `${SITE.url}/#business` } })) },
+    { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <section class="page-top">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Putanja"><a href="/">Početna</a> / <span aria-current="page">Cene</span></nav>
+      <h1>Cene, bez sitnih slova</h1>
+      <p class="lead">Za standardne pakete ovo su početne cene, a veći projekti dobijaju cenu posle procene. Tačnu cenu dobijate pisano posle razgovora, pre nego što bilo šta platite, i ona se ne menja ako ne menjamo dogovor.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="plans">
+        {SERVICES.map((s, i) => (
+          <article class={i === 1 ? 'plan mid' : 'plan'}>
+            <h2>{s.name}</h2>
+            <p class="p"><b>{s.price}</b><span>{s.priceNote}</span></p>
+            <p class="short">{s.short}</p>
+            <ul class="checks">{s.includes.map((x) => <li>{x}</li>)}</ul>
+            <a class={i === 1 ? 'btn' : 'btn line'} href={s.slug}>Detaljnije</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band wash">
+    <div class="wrap split">
+      <div>
+        <h2>{SUPPORT.name}</h2>
+        <p class="price-big">{SUPPORT.price}</p>
+        <p class="lead">Nije obavezno. Većina klijenata ga uzme jer ne žele da misle o tehnici: izmene su gotove isti ili sledeći radni dan, a za sve digitalno imaju koga da pitaju.</p>
+        <p class="muted">{SUPPORT.extra}</p>
+      </div>
+      <ul class="checks big">{SUPPORT.includes.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>Šta plaćate drugima</h2>
+        <p class="lead">Domen i hosting su na vaše ime i plaćate ih direktno provajderu, a ne meni. Cene su okvirne i menjaju se kod provajdera.</p>
+      </div>
+      <table class="fees">
+        <caption class="sr">Troškovi koje plaćate direktno provajderima</caption>
+        <tbody>
+          {fees.map(([a, b]) => <tr><th scope="row">{a}</th><td>{b}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band wash">
+    <div class="wrap">
+      <div class="head"><h2>Pitanja o cenama</h2></div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <CtaBand title="Recite mi šta vam treba, dobićete tačnu cenu" />
+</Base>
+<style>
+  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  .plan { display: flex; flex-direction: column; gap: 14px; padding: 30px; border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line); }
+  .plan.mid { background: var(--ink); color: #e9efe4; box-shadow: none; }
+  .plan h2 { font-size: 26px; margin: 0; }
+  .plan.mid h2 { color: #fff; }
+  .p { margin: 0; display: grid; }
+  .p b { font: 700 40px/1.05 var(--display); letter-spacing: -0.02em; }
+  .p span { font-size: 14px; color: var(--muted); }
+  .plan.mid .p span, .plan.mid .short { color: #a9b5ac; }
+  .short { color: var(--muted); font-size: 16px; }
+  .plan .checks { font-size: 16px; margin-bottom: 8px; }
+  .plan.mid .checks li::before { background-color: #24342a; box-shadow: none; }
+  .plan .btn { margin-top: auto; align-self: start; }
+  .plan.mid .btn { background: var(--leaf); color: var(--ink); }
+  .plan.mid .btn:hover { background: #94c75a; }
+  .price-big { font: 700 34px/1 var(--display); margin: 0 0 18px; }
+  .checks.big { font-size: 18px; gap: 14px; }
+  .fees { width: 100%; border-collapse: collapse; font-size: 17px; }
+  .fees th, .fees td { text-align: left; padding: 16px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+  .fees td { text-align: right; font-weight: 600; white-space: nowrap; padding-left: 16px; }
+  @media (max-width: 900px) { .plans { grid-template-columns: minmax(0, 1fr); } }
+</style>

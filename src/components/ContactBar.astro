@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../data/site';
+const { lang } = Astro.props as { lang: 'sr' | 'en' };
+const sr = lang === 'sr';
+---
+<nav class="cbar" aria-label={sr ? 'Brzi kontakt' : 'Quick contact'}>
+  <a href={SITE.phoneHref}><Icon name="phone" />{sr ? 'Pozovite' : 'Call'}</a>
+  <a href={SITE.viber}><Icon name="chat" />Viber</a>
+  <a href={SITE.whatsapp} rel="noopener"><Icon name="chat" />WhatsApp</a>
+</nav>
+<style>
+  .cbar { display: none; }
+  @media (max-width: 720px) {
+    .cbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--ink); padding-bottom: env(safe-area-inset-bottom); }
+    .cbar a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 11px; color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; }
+    .cbar a + a { border-left: 1px solid rgba(255,255,255,.14); }
+    :global(body) { padding-bottom: 66px; }
+  }
+</style>

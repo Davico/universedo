@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Projects from '../components/Projects.astro';
+import Testimonials from '../components/Testimonials.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { PROJECTS, SITE } from '../data/site';
+---
+<Base
+  title="Reference: sajtovi i aplikacije koje sam napravio | UniverseDo"
+  description="Reference: Uporedi osiguranje, Tierschutzliga (Nemačka), Centar Dunavski, Ana Cikos i Lokai. Sajtovi, web aplikacije, online prodavnice i održavanje."
+  jsonld={[
+    { '@type': 'ItemList', name: 'Reference', itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: p.url })) },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Početna', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Reference', item: `${SITE.url}/reference/` }] },
+  ]}
+>
+  <section class="page-top">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Putanja"><a href="/">Početna</a> / <span aria-current="page">Reference</span></nav>
+      <h1>Reference</h1>
+      <p class="lead">Lokalne firme iz Novog Sada, agencija za osiguranje, fondacija iz Nemačke i brend iz Amerike. Šta je svakom trebalo i šta sam uradio.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <Projects full />
+    </div>
+  </section>
+
+  <section class="band wash">
+    <div class="wrap">
+      <div class="head">
+        <h2>Demo: online porudžbina torti</h2>
+        <p>Primer sistema koji pravim za poslastičarnice. Ime i cene su izmišljeni, ali sve radi: konfigurator, kalendar slobodnih dana i poruka vlasniku u Telegramu.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="/demo/poslasticarnica/index.html">Otvorite demo</a>
+        <a class="btn line" href="/porudzbine-i-zakazivanje/">Kako to radi</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><h2>Šta kažu klijenti</h2></div>
+      <Testimonials />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

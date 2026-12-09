@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poslastičarnica Lenka</title>
+<meta name="claude:search" content="Višestrani demo sajt poslastičarnice: početna sa ilustrovanom vitrinom torti, galerija torti, konfigurator porudžbine u koracima i strana sa kontaktom. Kupac bira tortu ili slaže svoju, vidi slobodne dane i šalje porudžbinu, a vlasnik je dobija na Telegram. Šablon sajta za lokalnu poslastičarnicu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script><script src="art.js"></script><script src="site.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><b data-shop="shop.name">Lenka</b><span>poslastičarnica · <span data-shop="shop.city">Novi Sad</span></span></a>
+  <nav class="nav" aria-label="Glavni meni"><a href="torte.html">Torte</a><a href="kontakt.html">Kontakt</a><a class="btn" href="poruci.html">Poruči tortu</a></nav>
+</div></header>
+<div class="demo">Demo sajt: naziv, cene i ilustracije su primer. Na pravom sajtu ovde su vaše fotografije i cene. <a href="/porudzbine-i-zakazivanje/">Napravio UniverseDo</a></div>
+
+<style>
+.hero{background:var(--rasp);color:#fff;padding-bottom:0}
+.hero .head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{max-width:13ch}
+.hero h1 i{font-style:italic}
+.hero p{font-size:19px;opacity:.92;max-width:44ch;margin:0 0 18px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.vitrina{position:relative;margin-top:clamp(8px,2vw,24px);display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:end;gap:0 8px;padding:0 2vw}
+.vitrina .item{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit}
+.vitrina svg{width:100%;height:auto;display:block}
+.vitrina .item:hover svg{transform:translateY(-4px)}
+.vitrina svg{transition:transform .25s}
+.vitrina .tag{margin:-6px 0 18px;transform:rotate(-2deg)}
+.vitrina .item:nth-child(2) .tag{transform:rotate(1.5deg)}
+.shelf{height:22px;background:linear-gradient(#fff,#f1e7e4);border-radius:3px;box-shadow:0 10px 0 rgba(0,0,0,.08);margin:0 -2vw}
+.shelf-under{height:clamp(24px,3vw,40px);background:var(--rasp-d)}
+@media(max-width:760px){.hero .head{grid-template-columns:minmax(0,1fr)}.vitrina{grid-template-columns:1fr 1.2fr 1fr}.vitrina .tag{font-size:12px;padding:3px 8px 3px 14px}}
+@media(max-width:480px){.vitrina{grid-template-columns:1fr 1fr;gap:0 4px;padding:0}.vitrina .item:nth-child(3){display:none}.vitrina .tag{font-size:11px;padding:3px 7px 3px 12px;white-space:nowrap}.hero h1{font-size:36px}.hero p{font-size:17px}.hero .cta .line-light{display:none}}
+</style>
+<section class="band hero">
+  <div class="wrap">
+    <div class="head">
+      <h1>Torte koje se pamte, <i>poručene za dva minuta</i></h1>
+      <div>
+        <p>Izaberite tortu iz vitrine ili složite svoju: ukus, veličinu i izgled. Vidite slobodne dane i cenu odmah, a potvrdu dobijate porukom.</p>
+        <div class="cta"><a class="btn light" href="poruci.html">Složi svoju tortu</a><a class="btn line-light" href="torte.html">Pogledaj sve torte</a></div>
+      </div>
+    </div>
+    <div class="vitrina" id="vitrina"></div>
+    <div class="shelf"></div>
+  </div>
+</section>
+<div class="shelf-under"></div>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}
+.step svg{width:64px;height:64px}
+.step h3{font-size:26px;margin-bottom:4px}
+.step p{color:var(--mut);margin:0}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>Kako se poručuje</h2>
+    <div class="steps">
+      <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="var(--blush)"/><path d="M14 38l20-12 16 6v12l-16-6-20 12z" fill="#f6c9d4"/><path d="M14 38l20-12 16 6-20 10z" fill="#d23a5c"/><circle cx="36" cy="27" r="3" fill="#8e1b33"/></svg><div><h3>Izaberite tortu</h3><p>Iz vitrine, ili složite svoju: ukus, veličinu, izgled i natpis.</p></div></div>
+      <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="var(--pist-s)"/><rect x="16" y="18" width="32" height="30" rx="4" fill="#fff" stroke="#5f8a2e" stroke-width="2"/><path d="M16 26h32" stroke="#5f8a2e" stroke-width="2"/><rect x="22" y="31" width="6" height="5" rx="1" fill="#5f8a2e"/><rect x="31" y="31" width="6" height="5" rx="1" fill="#c9ddb0"/><rect x="22" y="39" width="6" height="5" rx="1" fill="#c9ddb0"/></svg><div><h3>Izaberite dan</h3><p>Kalendar pokazuje samo dane kada još primamo porudžbine.</p></div></div>
+      <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="var(--blush)"/><rect x="18" y="16" width="28" height="34" rx="6" fill="#fff" stroke="#a3123f" stroke-width="2"/><path d="M24 30l6 6 11-12" stroke="#a3123f" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><h3>Stiže potvrda</h3><p>Javljamo se porukom u roku od sat vremena, radnim danima.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px"><h2>Najtraženije torte</h2><a class="btn ghost" href="torte.html">Sve torte</a></div>
+    <div class="grid" id="featured"></div>
+  </div>
+</section>
+
+<style>
+.flav{background:var(--blush)}
+.slices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:24px}
+.slices a{text-decoration:none;display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:16px}
+.slices a:hover{background:var(--bg)}
+.slices b{font-weight:700;line-height:1.25}
+.slices span{font-size:14px;color:var(--mut);line-height:1.35}
+@media(max-width:900px){.slices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.slices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band flav">
+  <div class="wrap">
+    <h2>Šest ukusa, svaki u bilo kojoj veličini</h2>
+    <div class="slices" id="slices"></div>
+  </div>
+</section>
+
+<style>
+.season{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd{border-radius:12px;padding:10px 4px;text-align:center;border:1.5px solid var(--line);line-height:1.2}
+.wd b{display:block;font-size:20px}
+.wd small{font-size:12px;color:var(--mut)}
+.wd.ok{background:var(--pist-s);border-color:transparent}
+.wd.ok small{color:var(--pist);font-weight:700}
+.wd.full{opacity:.55}
+@media(max-width:820px){.season{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <div class="wrap season">
+    <div>
+      <h2>Za slave i praznike, rezervišite na vreme</h2>
+      <p class="lead" style="margin-top:12px">Dnevno pečemo ograničen broj torti, da bi svaka bila sveža. Kada se dan popuni, više ga ne možete izabrati, pa je bolje poručiti nekoliko dana ranije.</p>
+      <a class="btn" href="poruci.html">Rezerviši dan</a>
+    </div>
+    <div><p style="font-weight:700;margin-bottom:10px">Slobodni dani u narednih 14 dana</p><div class="week" id="week"></div></div>
+  </div>
+</section>
+
+<style>
+.about{background:var(--shelf)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.about .sig{font:italic 400 34px/1 "Instrument Serif",serif;color:var(--rasp);margin-top:6px}
+@media(max-width:820px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about">
+  <div class="wrap">
+    <div id="aboutPic"></div>
+    <div>
+      <h2>Mala radionica, prave sirovine</h2>
+      <p class="lead" style="margin-top:12px">Pečemo od <span data-shop="shop.since">2011</span>. godine, u maloj radionici u centru grada. Puter, prava vanila, sveže voće, bez gotovih smesa. Svaku tortu pravimo za tačan dan preuzimanja.</p>
+      <p style="color:var(--mut);font-size:14px">Primer teksta o radnji; na pravom sajtu ovde je priča vlasnika i fotografija radionice.</p>
+      <div class="sig">Lenka</div>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div><h3 class="serif">Poslastičarnica <span data-shop="shop.name">Lenka</span></h3><p data-shop="shop.address">Primer adresa 12, Novi Sad</p><p>Telefon: <span data-shop="shop.phone"></span><br>Viber: <span data-shop="shop.viber"></span></p></div>
+    <div><h3 class="serif">Radno vreme</h3><table id="hours"></table></div>
+    <div><h3 class="serif">Pratite nas</h3><p><a data-href="instagram" href="#">Instagram</a></p><p><a data-href="maps" href="#">Kako da nas nađete</a></p></div>
+    <small>Demo sajt za porudžbinu torti. Sve cene, nazivi i podaci su primer.</small>
+  </div>
+</footer>
+
+<script>
+{
+  const C = CONFIG;
+  const tagLine = c => `${esc(c.name)} · od ${fromPrice(c)}`;
+  const show = ["vrt", "bela", "nocna"].map(id => C.cakes.find(c => c.id === id));
+  $("#vitrina").innerHTML = show.map(c => `<a class="item" href="poruci.html#t-${c.id}">${cakeSVG(c, { stand: true, vb: "0 78 320 222" })}<span class="tag">${tagLine(c)}</span></a>`).join("");
+  $("#featured").innerHTML = ["vrt", "karamela", "zvezda", "lavanda"].map(id => C.cakes.find(c => c.id === id)).map(c => `
+    <article class="cake"><div class="pic">${cakePic(c, { slice: true, vb: "0 50 320 250" })}</div><div class="txt"><h3>${esc(c.name)}</h3><p class="meta">${esc(c.text)}</p>
+    <div class="row"><span class="price">od ${fromPrice(c)}</span><a class="btn" href="poruci.html#t-${c.id}">Naruči ovakvu</a></div></div></article>`).join("");
+  $("#slices").innerHTML = C.flavors.map(f => `<a href="poruci.html#u-${f.id}">${sliceSVG(f.id)}<b>${esc(f.name)}</b><span>${esc(f.note)}</span></a>`).join("");
+  let w = "";
+  for (let i = 0; i < 14; i++) {
+    const d = addDays(TODAY, i), s = dayStatus(d), left = C.order.capacityPerDay - (BOOKED[dkey(d)] || 0);
+    w += `<div class="wd ${s === "slobodno" ? "ok" : s === "puno" ? "full" : ""}"><small>${WD[d.getDay()]}</small><b>${d.getDate()}</b><small>${s === "slobodno" ? (left <= 2 ? "još " + left : "slobodno") : s === "prerano" ? "–" : s}</small></div>`;
+  }
+  $("#week").innerHTML = w;
+  $("#aboutPic").innerHTML = cakeSVG(C.cakes.find(c => c.id === "jagodica"), { slice: true });
+}
+</script>
+</body>
+</html>

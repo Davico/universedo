@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torte · Lenka</title>
+<meta name="claude:search" content="Galerija torti demo poslastičarnice sa filterima po vrsti: rođendanske, dečije, svadbene i klasične. Svaka torta ima ilustraciju, opis, ukus i dugme Naruči ovakvu koje otvara konfigurator sa već izabranim ukusom i izgledom.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script><script src="art.js"></script><script src="site.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><b data-shop="shop.name">Lenka</b><span>poslastičarnica · <span data-shop="shop.city">Novi Sad</span></span></a>
+  <nav class="nav" aria-label="Glavni meni"><a href="torte.html" aria-current="page">Torte</a><a href="kontakt.html">Kontakt</a><a class="btn" href="poruci.html">Poruči tortu</a></nav>
+</div></header>
+<div class="demo">Demo sajt: ilustracije su primer. Na pravom sajtu ovde su fotografije vaših torti. <a href="/porudzbine-i-zakazivanje/">Napravio UniverseDo</a></div>
+
+<style>
+.ph{background:var(--blush)}
+.ph .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+.ph .lead{margin:10px 0 0}
+.own{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:18px;padding:12px 14px 12px 12px;text-decoration:none;max-width:420px}
+.own svg{width:84px;height:auto;flex:none}
+.own b{display:block;font-size:17px}
+.own span{color:var(--mut);font-size:14px}
+.filters{position:sticky;top:64px;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);padding:14px 0;margin-bottom:18px}
+.count{color:var(--mut);font-size:14px;margin-left:6px;align-self:center}
+.cake .fl{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--mut)}
+.cake .fl i{width:12px;height:12px;border-radius:50%;display:inline-block}
+@media(max-width:700px){.ph .wrap{grid-template-columns:minmax(0,1fr)}.filters{top:108px}}
+</style>
+<section class="band ph">
+  <div class="wrap">
+    <div><h1>Naše torte</h1><p class="lead">Svaku tortu možete poručiti u bilo kojoj veličini i promeniti joj ukus, boju ili natpis. Cena se računa po kilogramu.</p></div>
+    <a class="own" href="poruci.html"><span id="ownPic"></span><span><b>Ne vidite pravu?</b><span>Složite svoju od nule, korak po korak.</span></span></a>
+  </div>
+</section>
+
+<main class="band" style="padding-top:8px">
+  <div class="wrap">
+    <div class="filters"><div class="chips" id="cats" role="group" aria-label="Vrsta torte"></div></div>
+    <div class="grid" id="list"></div>
+  </div>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div><h3 class="serif">Poslastičarnica <span data-shop="shop.name">Lenka</span></h3><p data-shop="shop.address">Primer adresa 12, Novi Sad</p><p>Telefon: <span data-shop="shop.phone"></span><br>Viber: <span data-shop="shop.viber"></span></p></div>
+    <div><h3 class="serif">Radno vreme</h3><table id="hours"></table></div>
+    <div><h3 class="serif">Pratite nas</h3><p><a data-href="instagram" href="#">Instagram</a></p><p><a data-href="maps" href="#">Kako da nas nađete</a></p></div>
+    <small>Demo sajt za porudžbinu torti. Sve cene, nazivi i podaci su primer.</small>
+  </div>
+</footer>
+
+<script>
+{
+  const C = CONFIG;
+  let cat = (location.hash || "").replace("#", "") || "sve";
+  if (!C.categories.some(c => c.id === cat)) cat = "sve";
+  const tiersTxt = n => n === 1 ? "jedan sprat" : n + " sprata";
+  function render() {
+    $("#cats").innerHTML = C.categories.map(c => {
+      const n = c.id === "sve" ? C.cakes.length : C.cakes.filter(k => k.cat === c.id).length;
+      return `<button type="button" class="chip" data-c="${c.id}" aria-pressed="${c.id === cat}">${esc(c.name)} <span style="opacity:.6">${n}</span></button>`;
+    }).join("");
+    const list = C.cakes.filter(c => cat === "sve" || c.cat === cat);
+    $("#list").innerHTML = list.map(c => {
+      const f = C.flavors.find(x => x.id === c.flavor), st = C.styles.find(s => s.id === c.style);
+      return `<article class="cake"><div class="pic">${cakePic(c, { slice: true, vb: "0 50 320 250" })}</div><div class="txt">
+        <h3>${esc(c.name)}</h3><span class="fl"><i style="background:${f.fruit}"></i>${esc(f.name)} · ${esc(st.name.toLowerCase())} · ${tiersTxt(c.tiers)}</span>
+        <p class="meta">${esc(c.text)}</p>
+        <div class="row"><span class="price">od ${fromPrice(c)}</span><a class="btn" href="poruci.html#t-${c.id}">Naruči ovakvu</a></div></div></article>`;
+    }).join("");
+  }
+  $("#cats").addEventListener("click", e => {
+    const b = e.target.closest("[data-c]"); if (!b) return;
+    cat = b.dataset.c; try { history.replaceState(null, "", "#" + cat); } catch (_) {}
+    render();
+  });
+  $("#ownPic").innerHTML = sliceSVG("pm");
+  render();
+}
+</script>
+</body>
+</html>

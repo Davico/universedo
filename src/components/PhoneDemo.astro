@@ -1,0 +1,76 @@
+---
+// Telefon vlasnika u trenutku kada stiže porudžbina sa sajta.
+// Jedini pokret na stranici: poruka uleti posle učitavanja, a dugmad stvarno reaguju.
+---
+<figure class="demo" aria-label="Primer: porudžbina sa sajta stiže vlasniku na telefon">
+  <div class="phone">
+    <div class="status"><span>9:41</span><span class="cam"></span><span>5G</span></div>
+    <div class="chat-head">
+      <span class="avatar">P</span>
+      <div><b>Porudžbine sa sajta</b><small>bot poslastičarnice</small></div>
+    </div>
+    <div class="chat" id="demoChat">
+      <p class="msg old">Jučerašnje porudžbine: 4 potvrđene, 0 na čekanju.</p>
+      <div class="msg new" id="demoMsg">
+        <b>Nova porudžbina #1077</b>
+        <span>Torta „Malinov vrt“, 12 osoba</span>
+        <span>Subota, preuzimanje u radnji</span>
+        <span>Natpis: Srećan rođendan, Mila!</span>
+        <span>Ana P., 064 123 4567</span>
+        <strong>8.200 din</strong>
+      </div>
+      <div class="kb" id="demoKb">
+        <button type="button" data-a="ok">Potvrdi</button>
+        <button type="button" data-a="no">Odbij</button>
+      </div>
+    </div>
+  </div>
+  <figcaption>Ovako porudžbina sa sajta stiže vlasniku. Probajte dugme.</figcaption>
+</figure>
+
+<style>
+  .demo { margin: 0; display: grid; justify-items: center; gap: 14px; }
+  .phone { width: min(320px, 100%); background: #15211a; border-radius: 42px; padding: 12px; box-shadow: 0 40px 70px -40px rgba(21,33,26,.6), inset 0 0 0 1px #2a3a30; }
+  .status { display: flex; justify-content: space-between; align-items: center; color: #fff; font-size: 12px; font-weight: 600; padding: 6px 22px 8px; }
+  .cam { width: 76px; height: 20px; background: #000; border-radius: 12px; }
+  .chat-head { display: flex; gap: 10px; align-items: center; background: #f7faf4; border-radius: 30px 30px 0 0; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .chat-head b { display: block; font-size: 15px; }
+  .chat-head small { color: var(--muted); font-size: 12px; }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--leaf); color: #15211a; font: 700 17px/1 var(--display); }
+  .chat { background: #e9f0e3 radial-gradient(circle at 20% 10%, #f4f8ef 0, transparent 60%); border-radius: 0 0 30px 30px; padding: 14px 12px 18px; min-height: 360px; display: flex; flex-direction: column; gap: 8px; }
+  .msg { margin: 0; background: #fff; border-radius: 16px 16px 16px 4px; padding: 10px 12px; font-size: 14px; line-height: 1.45; max-width: 92%; box-shadow: 0 1px 0 rgba(21,33,26,.08); }
+  .msg.old { color: var(--muted); }
+  .msg.new { display: grid; gap: 1px; }
+  .msg.new b { font-size: 15px; margin-bottom: 2px; }
+  .msg.new strong { margin-top: 4px; font-family: var(--display); font-size: 18px; }
+  .msg.me { align-self: flex-end; background: #d9f2c2; border-radius: 16px 16px 4px 16px; }
+  .kb { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 92%; }
+  .kb button { min-height: 44px; border: 0; border-radius: 12px; background: var(--deep); color: #fff; font: 600 15px/1 var(--body); cursor: pointer; }
+  .kb button[data-a=no] { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+  .kb button:disabled { opacity: .45; cursor: default; }
+  figcaption { font-size: 14px; color: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) {
+    .msg.new, .kb { animation: arrive .6s cubic-bezier(.2,.8,.2,1) .7s both; }
+    .kb { animation-delay: .85s; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+  }
+</style>
+
+<script>
+  const kb = document.getElementById('demoKb');
+  const chat = document.getElementById('demoChat');
+  kb?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b || !chat) return;
+    kb.querySelectorAll('button').forEach((x) => (x.disabled = true));
+    const me = document.createElement('p');
+    me.className = 'msg me';
+    me.textContent = b.textContent ?? '';
+    const reply = document.createElement('p');
+    reply.className = 'msg';
+    reply.textContent = b.dataset.a === 'ok'
+      ? 'Potvrđeno. Kupcu je stigla potvrda mejlom, a subota ima još 2 slobodna mesta.'
+      : 'Odbijeno. Kupcu je stiglo obaveštenje sa predlogom drugog dana.';
+    chat.append(me, reply);
+  });
+</script>

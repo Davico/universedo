@@ -1,43 +1,21 @@
-# Astro Starter Kit: Minimal
+# universedo.com
+
+Sajt UniverseDo (David Cikos): srpski na `/`, engleski na `/en/`. Astro, statički build, hostovan na Vercelu.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev     # localhost:4321
+npm run build   # dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Gde se šta menja
 
-## 🚀 Project Structure
+- `src/data/site.ts`: telefon, email, usluge i cene, reference, iskustva klijenata, česta pitanja. Većina izmena je samo ovde.
+- `src/pages/`: stranice (`index`, `izrada-sajta`, `porudzbine-i-zakazivanje`, `web-aplikacije`, `reference`, `cene`, `o-meni`, `kontakt`, `en/`).
+- `public/demo/poslasticarnica/`: demo online porudžbine torti (noindex).
 
-Inside of your Astro project, you'll see the following folders and files:
+## Podešavanja
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- **Kontakt forma:** napravi besplatan ključ na web3forms.com (za adresu na koju stižu upiti) i dodaj ga u Vercel kao `PUBLIC_WEB3FORMS_KEY`, pa ponovo deploy. Bez ključa forma otvara mejl sa popunjenim upitom.
+- **Fotografija:** dodaj `public/david.jpg` (uspravna, oko 900 × 1100 px) i pojaviće se na stranici O meni.
+- **Snimci ekrana referenci:** polje `shot` u `PROJECTS` je predviđeno za kasnije.

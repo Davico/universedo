@@ -1,70 +1,92 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/onest';
 
+/* Tokeni
+   papir beo, list (brend zelena iz logotipa) samo za oznake i ilustracije,
+   duboka zelena za tekstualne linkove i dugmad (kontrast 5.7:1 na belom). */
 :root {
-    --color-primary: #9b37f2;
-    --color-primary-dark: #7a12d4;
-    --color-dark: #1a1a1a;
-    --color-text: #333;
-    --color-text-light: #666;
-    --color-border: #f0f0f0;
-    --color-bg-light: #f9f9f9;
-    --color-bg-hero-start: #ffffff;
-    --color-bg-accent: #EBE8FC;
-
-    /* Additional light mode colors */
-    --bg-primary: #ffffff;
-    --bg-secondary: #f9f9f9;
-    --text-primary: #1a1a1a;
-    --text-secondary: #666;
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 15px rgba(0, 0, 0, 0.08);
+  --paper: #ffffff;
+  --wash: #f2f7ec;
+  --ink: #15211a;
+  --muted: #56625a;
+  --leaf: #7fb342;
+  --deep: #3b7316;
+  --deeper: #2f5e12;
+  --line: #dce5d3;
+  --display: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
+  --body: 'Onest Variable', system-ui, sans-serif;
+  --wrap: 1160px;
+  --gut: clamp(20px, 5vw, 48px);
+  --r: 14px;
 }
 
-html.dark {
-    /* Dark mode */
-    --color-dark: #b9b9b9;
-    --color-text: #e0e0e0;
-    --color-text-light: #a0a0a0;
-    --color-border: #333;
-    --color-bg-light: #1a1a1a;
-    --color-bg-hero-start: #2a2a2a;
-    --color-bg-accent: #2a2a2a;
-    
-    /* Additional dark mode colors */
-    --bg-primary: #121212;
-    --bg-secondary: #1a1a1a;
-    --text-primary: #e0e0e0;
-    --text-secondary: #a0a0a0;
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 4px 15px rgba(0, 0, 0, 0.4);
-}
-
-html {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
-    scroll-behavior: smooth;
-}
-
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
-    color: var(--color-text);
-    background: #fff;
-    line-height: 1.6;
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 17px/1.6 var(--body); font-feature-settings: 'ss01';
+  text-rendering: optimizeLegibility;
+}
+img, svg { max-width: 100%; height: auto; display: block; }
+a { color: var(--deep); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--deeper); }
+:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; border-radius: 4px; }
+
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 .5em; text-wrap: balance; }
+h1 { font-size: clamp(40px, 6.2vw, 76px); font-variation-settings: 'wdth' 88; letter-spacing: -0.035em; }
+h2 { font-size: clamp(30px, 3.8vw, 46px); font-variation-settings: 'wdth' 90; }
+h3 { font-size: 22px; letter-spacing: -0.01em; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+.lead { font-size: clamp(18px, 1.6vw, 21px); color: var(--muted); max-width: 58ch; }
+.muted { color: var(--muted); }
+
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gut); }
+.band { padding-block: clamp(56px, 8vw, 112px); }
+.band.wash { background: var(--wash); }
+.band.ink { background: var(--ink); color: #e9efe4; }
+.band.ink a { color: #b9e08f; }
+.band.ink .muted { color: #a9b5ac; }
+.head { max-width: 720px; margin-bottom: clamp(28px, 4vw, 48px); }
+.head p { color: var(--muted); font-size: 18px; }
+.band.ink .head p { color: #a9b5ac; }
+
+/* dugmad */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 24px; border-radius: 999px; border: 0;
+  background: var(--deep); color: #fff; font: 600 17px/1 var(--body);
+  text-decoration: none; cursor: pointer; transition: background .15s;
+}
+.btn:hover { background: var(--deeper); color: #fff; }
+.btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn.line:hover { background: var(--ink); color: #fff; }
+.band.ink .btn.line { color: #fff; box-shadow: inset 0 0 0 1.5px #fff; }
+.band.ink .btn.line:hover { background: #fff; color: var(--ink); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* liste sa kvačicom */
+.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.checks li { position: relative; padding-left: 30px; }
+.checks li::before {
+  content: ''; position: absolute; left: 0; top: .32em; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--wash) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.8' fill='none' stroke='%233b7316' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
-a {
-    color: var(--color-primary);
-    text-decoration: none;
-    transition: color 0.3s;
-}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; }
+.skip:focus { top: 12px; }
 
-a:hover {
-    color: var(--color-primary-dark);
-}
-
-button {
-    font-family: inherit;
-    cursor: pointer;
-}
+/* stranice usluga i teksta */
+.split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.prose { max-width: 68ch; }
+.prose h2 { font-size: clamp(26px, 3vw, 34px); margin-top: 1.6em; }
+.prose ul { padding-left: 1.2em; }
+.prose li { margin-bottom: .4em; }
+.crumbs { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+.crumbs a { color: var(--muted); }
+.page-top { padding-block: clamp(40px, 6vw, 80px) clamp(32px, 4vw, 56px); background: var(--wash); }
+.page-top h1 { max-width: 18ch; font-size: clamp(38px, 5.4vw, 64px); }

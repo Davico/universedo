@@ -1,0 +1,78 @@
+/* VOICE   occasion, warm and appetising: a neighbourhood pâtisserie people trust with their celebrations
+   IDEA    the shop's glass display case: cakes on a shelf, each with a paper price tag
+   PICTURE illustrated cakes drawn from the same data the order form uses, so the picture is always the real offer
+   COLOUR  white ground, deep raspberry fields, cocoa ink, pistachio only for "free / available"
+   TYPE    Instrument Serif (italic for the name) + Figtree
+   LAYOUT  hero band with the vitrine shelf under the title; pages stack to title, picture, controls on a phone */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#170e0c);--ink:light-dark(#2b1612,#f6ebe6);--mut:light-dark(#7a5c55,#bda59d);
+  --rasp:light-dark(#a3123f,#e2557f);--rasp-d:light-dark(#7d0c2f,#f07a9c);--blush:light-dark(#fbe9ee,#2c1519);
+  --pist:light-dark(#5f8a2e,#9cc66a);--pist-s:light-dark(#edf4e2,#1f2b17);--line:light-dark(#eedfd9,#3a2a26);
+  --card:light-dark(#fff,#211512);--shelf:light-dark(#f4eeec,#2a1d1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,68px)}h2{font-size:clamp(32px,4vw,48px)}h3{font-size:26px}
+p{margin:0 0 12px}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.lead{font-size:18px;color:var(--mut);max-width:60ch}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rasp);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--rasp);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--rasp-d)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--rasp);color:var(--rasp)}
+.btn.light{background:#fff;color:#7d0c2f}
+.btn.light:hover{background:#fbe9ee}
+.btn.line-light{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{text-decoration:none;display:flex;align-items:baseline;gap:8px}
+.logo b{font:italic 400 34px/1 "Instrument Serif",Georgia,serif;color:var(--rasp)}
+.logo span{font-size:13px;color:var(--mut)}
+.nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600}
+.nav a:hover{background:var(--blush)}
+.nav a[aria-current=page]{color:var(--rasp)}
+.nav a.btn[aria-current=page]{color:#fff}
+.nav .btn{min-height:42px;padding:0 18px;margin-left:6px}
+.demo{background:var(--blush);font-size:13px;text-align:center;padding:6px 16px;color:var(--mut)}
+
+/* cards and tags */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.cake{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.cake .pic{background:var(--shelf);padding:10px 8px 0}
+.cake .pic svg{display:block;width:100%;height:auto}
+.cake .txt{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cake h3{font-size:28px}
+.cake .meta{font-size:14px;color:var(--mut)}
+.cake .row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.cake .row .btn{min-height:42px;padding:0 16px;background:transparent;color:var(--rasp);box-shadow:inset 0 0 0 1.5px var(--rasp)}
+.cake .row .btn:hover{background:var(--rasp);color:#fff}
+.cake{transition:transform .2s,box-shadow .2s}
+.cake:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(43,22,18,.35)}
+.cake .pic .photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px 12px 0 0;margin:-10px -8px 0;width:calc(100% + 16px);max-width:none}
+@media(max-width:560px){.top .wrap{flex-wrap:nowrap;gap:6px}.logo>span{display:none}.logo b{font-size:30px}.nav{flex-wrap:nowrap;gap:0}.nav a{padding:10px 8px;font-size:15px}.nav .btn{margin-left:4px;padding:0 14px;min-height:40px}}
+@media(max-width:360px){.nav a:not(.btn)[href="kontakt.html"]{display:none}}
+.price{font-weight:700;white-space:nowrap}
+.tag{display:inline-block;background:#fff;color:#2b1612;border:1px solid #e6d7d1;border-radius:4px 10px 10px 4px;padding:4px 12px 4px 18px;font-size:14px;position:relative;white-space:nowrap}
+.tag::before{content:"";position:absolute;left:6px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#e6d7d1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* footer */
+.foot{background:#2b1612;color:#f6ebe6}
+.foot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.foot h3{font-size:28px;margin-bottom:10px}
+.foot table{border-collapse:collapse;font-size:15px}
+.foot td{padding:3px 16px 3px 0}
+.foot small{display:block;grid-column:1/-1;opacity:.7;border-top:1px solid rgba(255,255,255,.15);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

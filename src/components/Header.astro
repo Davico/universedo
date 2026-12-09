@@ -1,0 +1,89 @@
+---
+import { SERVICES } from '../data/site';
+interface Props { lang: 'sr' | 'en'; alt?: string }
+const { lang, alt } = Astro.props;
+const path = Astro.url.pathname;
+const sr = lang === 'sr';
+const links = sr
+  ? [{ href: '/reference/', label: 'Reference' }, { href: '/cene/', label: 'Cene' }, { href: '/o-meni/', label: 'O meni' }]
+  : [{ href: '/en/#work', label: 'Work' }, { href: '/en/#services', label: 'Services' }, { href: '/en/#about', label: 'About' }];
+const cta = sr ? { href: '/kontakt/', label: 'Pošaljite upit' } : { href: '/en/#contact', label: 'Get in touch' };
+const other = sr ? { href: alt ?? '/en/', label: 'EN', title: 'English' } : { href: alt ?? '/', label: 'SR', title: 'Srpski' };
+const cur = (h: string) => (path === h ? 'page' : undefined);
+---
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href={sr ? '/' : '/en/'} aria-label="UniverseDo, početna">
+      <img src="/mark.png" width="36" height="36" alt="" />
+      <span>UniverseDo</span>
+    </a>
+
+    <nav class="nav" aria-label={sr ? 'Glavna navigacija' : 'Main navigation'}>
+      {sr && (
+        <details class="drop">
+          <summary aria-current={SERVICES.some((s) => s.slug === path) ? 'page' : undefined}>Usluge</summary>
+          <div class="menu">
+            {SERVICES.map((s) => (
+              <a href={s.slug} aria-current={cur(s.slug)}>{s.name}</a>
+            ))}
+          </div>
+        </details>
+      )}
+      {links.map((l) => <a href={l.href} aria-current={cur(l.href)}>{l.label}</a>)}
+      <a class="lang" href={other.href} hreflang={sr ? 'en' : 'sr'} title={other.title}>{other.label}</a>
+      <a class="btn small" href={cta.href} aria-current={cur(cta.href)}>{cta.label}</a>
+    </nav>
+
+    <details class="burger">
+      <summary aria-label={sr ? 'Meni' : 'Menu'}><span></span><span></span><span></span></summary>
+      <div class="sheet">
+        {sr && SERVICES.map((s) => <a href={s.slug}>{s.name}</a>)}
+        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href={cta.href}>{sr ? 'Kontakt' : 'Contact'}</a>
+        <a href={other.href} hreflang={sr ? 'en' : 'sr'}>{sr ? 'English version' : 'Srpska verzija'}</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<style>
+  .top { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.94); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 700 22px/1 var(--display); letter-spacing: -0.02em; }
+  .logo img { width: 36px; height: 36px; }
+  .nav { display: flex; align-items: center; gap: 2px; }
+  .nav > a, summary { padding: 10px 14px; border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 500; cursor: pointer; }
+  .nav > a:hover, summary:hover { background: var(--wash); }
+  .nav > a[aria-current=page], summary[aria-current=page] { color: var(--deep); font-weight: 600; }
+  .nav .lang { font-size: 14px; color: var(--muted); }
+  .nav .btn.small { min-height: 44px; padding: 0 20px; margin-left: 8px; font-size: 16px; color: #fff; font-weight: 600; }
+  .nav .btn.small:hover { background: var(--deeper); }
+  summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+  summary::-webkit-details-marker { display: none; }
+  .drop summary::after { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg) translateY(-2px); }
+  .drop { position: relative; }
+  .menu { position: absolute; top: calc(100% + 10px); left: -12px; width: 320px; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 8px; box-shadow: 0 18px 40px -20px rgba(21,33,26,.35); }
+  .menu a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 14px; border-radius: 10px; text-decoration: none; color: var(--ink); }
+  .menu a:hover { background: var(--wash); }
+  .menu small { color: var(--muted); white-space: nowrap; }
+  .burger { display: none; }
+  @media (max-width: 920px) {
+    .nav { display: none; }
+    .burger { display: block; }
+    .burger summary { width: 48px; height: 48px; padding: 0; display: grid; place-content: center; gap: 5px; border-radius: 12px; }
+    .burger summary span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .2s, opacity .2s; }
+    .burger[open] summary span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger[open] summary span:nth-child(2) { opacity: 0; }
+    .burger[open] summary span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .sheet { position: absolute; left: 0; right: 0; top: 72px; background: #fff; border-bottom: 1px solid var(--line); padding: 8px var(--gut) 20px; display: grid; box-shadow: 0 24px 40px -24px rgba(21,33,26,.4); }
+    .sheet a { padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font: 600 20px/1.2 var(--display); }
+    .sheet a:last-child { border: 0; font: 500 16px/1.2 var(--body); color: var(--muted); }
+  }
+</style>
+
+<script>
+  // zatvori padajuće menije klikom van njih ili tasterom Escape
+  const all = () => document.querySelectorAll<HTMLDetailsElement>('.top details[open]');
+  document.addEventListener('click', (e) => all().forEach((d) => { if (!d.contains(e.target as Node)) d.open = false; }));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') all().forEach((d) => { d.open = false; d.querySelector('summary')?.focus(); }); });
+</script>

@@ -1,0 +1,66 @@
+---
+import fs from 'node:fs';
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE, years } from '../data/site';
+
+// Kad dodaš svoju fotografiju kao public/david.jpg (uspravna, oko 900 × 1100 px), pojaviće se ovde sama.
+const hasPhoto = fs.existsSync(new URL('../../public/david.jpg', import.meta.url));
+const facts = [
+  [`${years}+`, 'godina izrade sajtova i web aplikacija'],
+  ['8', 'godina tehničkog partnerstva sa fondacijom iz Nemačke'],
+  ['3', 'jezika: srpski, engleski i nemački'],
+];
+---
+<Base
+  title="O meni: David Cikos, web developer iz Novog Sada | UniverseDo"
+  description={`David Cikos, web developer iz Novog Sada sa ${years}+ godina iskustva. Sajtovi i aplikacije za lokalne firme i klijente iz Nemačke. Radite direktno sa mnom, bez posrednika.`}
+  jsonld={[
+    { '@type': 'ProfilePage', mainEntity: { '@type': 'Person', '@id': `${SITE.url}/#david`, name: SITE.person, jobTitle: 'Web developer', worksFor: { '@id': `${SITE.url}/#business` }, address: { '@type': 'PostalAddress', addressLocality: 'Novi Sad', addressCountry: 'RS' }, knowsLanguage: ['sr', 'en', 'de'], knowsAbout: ['Izrada sajtova', 'Next.js', 'React', 'Astro', 'Laravel', 'AWS', 'SEO'], sameAs: [SITE.github], ...(hasPhoto ? { image: `${SITE.url}/david.jpg` } : {}) } },
+  ]}
+>
+  <section class="page-top">
+    <div class={hasPhoto ? 'wrap me photo' : 'wrap me'}>
+      <div>
+        <nav class="crumbs" aria-label="Putanja"><a href="/">Početna</a> / <span aria-current="page">O meni</span></nav>
+        <h1>Zdravo, ja sam David</h1>
+        <p class="lead">Web developer iz Novog Sada. Kada se javite, razgovarate sa mnom, i sa mnom radite do kraja. Nema agencije, nema prodavca, nema prosleđivanja.</p>
+      </div>
+      {hasPhoto && <img src="/david.jpg" width="900" height="1100" alt="David Cikos" />}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="prose">
+        <p>Počeo sam kroz grafičko inženjerstvo i dizajn, a poslednjih {years} godina pravim sajtove i web aplikacije. Najveći deo tog vremena radio sam za klijente iz inostranstva: osam godina vodim kompletnu tehniku za fondaciju za zaštitu životinja iz Nemačke, od sajta i mobilne aplikacije do online prodavnice i servera.</p>
+        <p>U Novom Sadu sam napravio platformu na kojoj se putno osiguranje upoređuje i kupuje online, i sedam godina radim sa Centrom Dunavski. Ti projekti su me naučili da je dobar sajt onaj koji vlasniku štedi vreme i donosi kupce, a ne onaj koji samo lepo izgleda.</p>
+        <h2>Zašto lokalne firme</h2>
+        <p>Vidim mnogo dobrih firmi u Novom Sadu koje su na internetu nevidljive: porudžbine primaju kroz poruke, a ljudi koji ih traže na Google-u nalaze konkurenciju. Isto znanje koje koristim za velike klijente donosim njima, po ceni koja ima smisla za mali biznis.</p>
+        <h2>Kako radim</h2>
+        <ul>
+          <li>Pre početka dobijate pisanu ponudu sa fiksnom cenom.</li>
+          <li>Pre nego što platite, vidite prvu verziju svog sajta.</li>
+          <li>Sve je na vaše ime: domen, hosting i kod.</li>
+          <li>Odgovaram na poruke i pozive, i kada je sajt gotov.</li>
+        </ul>
+      </div>
+      <ul class="facts" role="list">
+        {facts.map(([n, t]) => <li><b>{n}</b>{t}</li>)}
+        <li class="stack"><b>Alati</b>Next.js, React, Astro, TypeScript, Laravel, WordPress, Shopify, Shopware, AWS, Docker</li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title="Javite se, pa da se upoznamo" />
+</Base>
+<style>
+  .me.photo { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 48px; align-items: end; }
+  .me img { border-radius: var(--r); aspect-ratio: 9 / 11; object-fit: cover; width: 100%; }
+  .prose { font-size: 18px; }
+  .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1.5px solid var(--ink); }
+  .facts li { padding: 20px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .facts b { display: block; font: 700 44px/1 var(--display); color: var(--ink); letter-spacing: -0.02em; margin-bottom: 6px; }
+  .facts .stack b { font-size: 22px; }
+  @media (max-width: 860px) { .me.photo { grid-template-columns: minmax(0, 1fr); } }
+</style>
