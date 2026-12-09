@@ -6,7 +6,15 @@ import Testimonials from '../components/Testimonials.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
-import { SERVICES, PROJECTS, FAQ_GENERAL, SITE } from '../data/site';
+import fs from 'node:fs';
+import { SERVICES, PROJECTS, FAQ_GENERAL, SITE, SUPPORT } from '../data/site';
+
+const hasPhoto = fs.existsSync(new URL('../../public/david.jpg', import.meta.url));
+const principles = [
+  ['Prvo vaš posao, pa sajt', 'Pre nego što predložim bilo šta, hoću da razumem kako zarađujete, ko su vam kupci i odakle dolaze.'],
+  ['Kažem i kada vam nešto ne treba', 'Ako vam je dovoljan dobar Google profil i jedna strana, to ću vam i reći, i naplatiti toliko.'],
+  ['Javim se pre nego što primetite', 'Svake nedelje proveravam da sajt, forme i porudžbine rade. Ako nešto stane, saznajem ja prvi.'],
+];
 
 const faq = FAQ_GENERAL.slice(0, 5);
 const steps = [
@@ -33,15 +41,15 @@ const pains = [
   <section class="hero">
     <div class="wrap hero-in">
       <div class="copy">
-        <h1>Izrada sajtova koji vam donose upite i porudžbine</h1>
-        <p class="lead">Ja sam David, web developer iz Novog Sada sa više od 15 godina iskustva. Pravim sajtove za lokalne firme: jasno pokažu šta radite, kupcima je lako da vam se jave, a porudžbine i rezervacije stižu vam pravo na telefon.</p>
+        <h1>Sajt koji donosi kupce, i čovek koji brine o njemu</h1>
+        <p class="lead">Ja sam David, web developer iz Novog Sada sa više od 15 godina iskustva. Pravim sajtove i online porudžbine za lokalne firme, a posle puštanja ne nestajem: brinem da sve radi, menjam šta treba i savetujem vas kada vam neko nudi nešto digitalno.</p>
         <div class="actions">
           <a class="btn" href="/kontakt/">Zakažite besplatan razgovor</a>
           <a class="btn line" href="/reference/">Pogledajte reference</a>
         </div>
         <ul class="facts" role="list">
-          <li><b>15+ godina</b> izrade sajtova i aplikacija</li>
-          <li><b>8 godina</b> sa istim klijentom iz Nemačke</li>
+          <li><b>7 i 8 godina</b> sa istim klijentima</li>
+          <li><b>Jedan čovek</b> za sajt, domen, email i Google profil</li>
           <li><b>Vaše ime</b> na domenu, hostingu i kodu</li>
         </ul>
       </div>
@@ -98,8 +106,8 @@ const pains = [
     <div class="wrap">
       <div class="head row">
         <div>
-          <h2 id="r-t">Neki od klijenata</h2>
-          <p>Od lokalnog centra za fizioterapiju do fondacije u Nemačkoj. Većina sa mnom radi godinama.</p>
+          <h2 id="r-t">Klijenti koji ostaju godinama</h2>
+          <p>Od lokalnog centra za fizioterapiju do fondacije u Nemačkoj. Šta im je trebalo i šta su dobili.</p>
         </div>
         <a class="btn line" href="/reference/">Sve reference</a>
       </div>
@@ -107,29 +115,39 @@ const pains = [
     </div>
   </section>
 
-  <section class="band" aria-labelledby="t-t">
+  <section class="band person" aria-labelledby="d-t">
+    <div class={hasPhoto ? 'wrap who photo' : 'wrap who'}>
+      {hasPhoto && <img src="/david.jpg" width="900" height="1100" alt="David Cikos" loading="lazy" />}
+      <div>
+        <h2 id="d-t">Radite direktno sa mnom</h2>
+        <p class="lead">Nema agencije, prodavca ni prosleđivanja. Osoba sa kojom razgovarate je osoba koja pravi vaš sajt i javlja se kada nešto zatreba.</p>
+        <ul class="princ" role="list">
+          {principles.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+        </ul>
+        <a class="more-link" href="/o-meni/">Više o meni <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wash" aria-labelledby="t-t">
     <div class="wrap">
       <div class="head"><h2 id="t-t">Šta kažu klijenti</h2></div>
       <Testimonials />
     </div>
   </section>
 
-  <section class="band wash" aria-labelledby="o-t">
+  <section class="band" aria-labelledby="o-t">
     <div class="wrap split">
       <div>
-        <h2 id="o-t">Sajt je vaš, ne moj</h2>
-        <p class="lead">Mnogi vlasnici firmi tek kada promene programera shvate da im domen ili sajt ne pripada. Kod mene je od prvog dana sve na vaše ime.</p>
+        <h2 id="o-t">Posle puštanja ne nestajem</h2>
+        <p class="lead">Većina sajtova propadne jer posle izrade niko ne brine o njima. Uz godišnje partnerstvo imate jednog čoveka za sve tehničko, a sajt, domen i kod su sve vreme na vaše ime.</p>
+        <p class="partner-price"><b>{SUPPORT.price}</b> <a href="/cene/">Šta je uključeno i cene</a></p>
       </div>
-      <ul class="checks big">
-        <li>Domen i hosting otvaramo na vašem nalogu, račune plaćate direktno provajderu</li>
-        <li>Dobijate kompletan kod sajta i sve pristupe</li>
-        <li>Nema mesečne kirije za sajt. Podrška je opcija, ne obaveza</li>
-        <li>Pisana ponuda sa fiksnom cenom pre početka rada</li>
-      </ul>
+      <ul class="checks big">{SUPPORT.includes.map((x) => <li>{x}</li>)}</ul>
     </div>
   </section>
 
-  <section class="band" aria-labelledby="f-t">
+  <section class="band wash" aria-labelledby="f-t">
     <div class="wrap">
       <div class="head"><h2 id="f-t">Česta pitanja</h2></div>
       <Faq items={faq} />
@@ -181,5 +199,14 @@ const pains = [
   .head.row { max-width: none; display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
   .head.row > div { max-width: 640px; }
   .checks.big { font-size: 18px; gap: 16px; }
+  .partner-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin: 0; }
+  .partner-price b { font: 700 28px/1 var(--display); }
+  .who.photo { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .who img { border-radius: var(--r); aspect-ratio: 9 / 11; object-fit: cover; width: 100%; }
+  .princ { list-style: none; padding: 0; margin: 28px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .princ li { border-top: 3px solid var(--leaf); padding-top: 16px; }
+  .princ p { color: var(--muted); font-size: 16px; margin: 0; }
+  .more-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+  @media (max-width: 860px) { .princ, .who.photo { grid-template-columns: minmax(0, 1fr); } }
   .faq-more { margin-top: 24px; color: var(--muted); }
 </style>

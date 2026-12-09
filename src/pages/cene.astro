@@ -18,7 +18,7 @@ const fees = [
 ---
 <Base
   title="Cene izrade sajta i podrške | UniverseDo, Novi Sad"
-  description="Cene izrade sajta: sajt za firmu od 450 €, online porudžbine i zakazivanje od 950 €, web aplikacije po proceni. Godišnja podrška 240 €. Bez skrivenih troškova."
+  description="Cene izrade sajta: sajt za firmu od 450 €, online porudžbine i zakazivanje od 950 €, web aplikacije po proceni. Godišnje partnerstvo 240 €. Bez skrivenih troškova."
   jsonld={[
     { '@type': 'OfferCatalog', name: 'Cene usluga', itemListElement: SERVICES.filter((s) => /\d/.test(s.price)).map((s) => ({ '@type': 'Offer', name: s.name, price: s.price.replace(/[^0-9]/g, ''), priceCurrency: 'EUR', url: `${SITE.url}${s.slug}`, seller: { '@id': `${SITE.url}/#business` } })) },
     { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
@@ -53,7 +53,7 @@ const fees = [
       <div>
         <h2>{SUPPORT.name}</h2>
         <p class="price-big">{SUPPORT.price}</p>
-        <p class="lead">Nije obavezna. Većina klijenata je uzme jer ne žele da misle o sajtu, a izmene su gotove isti ili sledeći radni dan.</p>
+        <p class="lead">Nije obavezno. Većina klijenata ga uzme jer ne žele da misle o tehnici: izmene su gotove isti ili sledeći radni dan, a za sve digitalno imaju koga da pitaju.</p>
         <p class="muted">{SUPPORT.extra}</p>
       </div>
       <ul class="checks big">{SUPPORT.includes.map((x) => <li>{x}</li>)}</ul>

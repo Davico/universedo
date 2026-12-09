@@ -16,7 +16,7 @@ const year = new Date().getFullYear();
     {sr && (
       <div>
         <h2>Usluge</h2>
-        <ul>{SERVICES.map((s) => <li><a href={s.slug}>{s.name}</a></li>)}<li><a href="/cene/">Cene i podrška</a></li></ul>
+        <ul>{SERVICES.map((s) => <li><a href={s.slug}>{s.name}</a></li>)}<li><a href="/cene/">Cene i partnerstvo</a></li></ul>
       </div>
     )}
     <div>
@@ -27,7 +27,6 @@ const year = new Date().getFullYear();
             <li><a href="/reference/">Reference</a></li>
             <li><a href="/o-meni/">O meni</a></li>
             <li><a href="/kontakt/">Kontakt</a></li>
-            <li><a href="/demo/poslasticarnica/index.html">Demo: online porudžbina torti</a></li>
           </>
         ) : (
           <>

@@ -76,13 +76,14 @@ export const SERVICES: Service[] = [
 ];
 
 export const SUPPORT = {
-  name: 'Godišnja podrška',
+  name: 'Godišnje partnerstvo',
   price: '240 € godišnje',
   includes: [
     'Do dve izmene mesečno: cene, slike, radno vreme, tekst',
-    'Nedeljna provera da sajt i forme rade',
-    'Ažuriranja i rezervne kopije',
-    'Izmene obično isti ili sledeći radni dan',
+    'Nedeljna provera da sajt, forme i porudžbine rade',
+    'Ažuriranja, rezervne kopije, domen i email pod kontrolom',
+    'Savet pre nego što platite bilo šta digitalno: oglase, aplikacije, „SEO pakete“',
+    'Jednom godišnje pregled: šta donosi kupce, a šta treba promeniti',
   ],
   extra: 'Izmene van paketa: 30 € po satu, uz procenu unapred.',
 };
@@ -100,6 +101,8 @@ export type Project = {
   years?: string;
   tone: string; // boja okvira u prikazu
   shot?: string; // npr. '/work/uporedi.webp' kad dodaš snimak ekrana
+  problem?: string;
+  result?: string;
 };
 
 export const PROJECTS: Project[] = [
@@ -118,6 +121,8 @@ export const PROJECTS: Project[] = [
       'Serverska infrastruktura u Docker-u',
     ],
     stack: ['Next.js', 'Laravel', 'Docker', 'Hetzner'],
+    problem: 'Za putno osiguranje klijent je morao da pozove ili dođe u agenciju, a agencija je ručno skupljala ponude od osiguravača.',
+    result: 'Polisa se kupuje online za nekoliko minuta, i van radnog vremena agencije. Ceo kod je dokumentovan i spreman za nove osiguravače.',
     tone: '#1f5fa8',
   },
   {
@@ -136,6 +141,8 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['Next.js', 'Prismic', 'Ionic', 'Shopware', 'AWS'],
     years: '8 godina saradnje',
+    problem: 'Fondacija nema svoj IT tim, a ima sajt, aplikaciju, prodavnicu i servere koji moraju da rade.',
+    result: 'Već osam godina ja sam njihov IT tim: jedna osoba koja zna ceo sistem i odgovara za njega.',
     tone: '#b5461f',
   },
   {
@@ -153,6 +160,8 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['WordPress'],
     years: '7 godina saradnje',
+    problem: 'Centar ima više sajtova i stalne izmene: nove usluge, kurseve, cene i termine.',
+    result: 'Sedam godina jedan čovek za sve sajtove. Kako kaže vlasnik: svaki problem se rešava u kratkom vremenu.',
     tone: '#0f7a6c',
   },
   {
@@ -170,6 +179,8 @@ export const PROJECTS: Project[] = [
       'Strukturirani podaci za Google',
     ],
     stack: ['Astro', 'Calendly'],
+    problem: 'Posetioci su čitali o programima, ali nisu znali koji je za njih ni kako da zakažu.',
+    result: 'Jasni paketi sa cenama i jedan korak do besplatne konsultacije na svakoj strani.',
     tone: '#7a4aa8',
   },
   {
@@ -237,7 +248,7 @@ export const FAQ_GENERAL: Faq[] = [
   },
   {
     q: 'Ko menja cene i slike kada sajt bude gotov?',
-    a: 'U okviru godišnje podrške ja, obično isti ili sledeći radni dan. Ako želite da neke stvari menjate sami, dogovorićemo jednostavan način za to.',
+    a: 'U okviru godišnjeg partnerstva ja, obično isti ili sledeći radni dan. Ako želite da neke stvari menjate sami, dogovorićemo jednostavan način za to.',
   },
   {
     q: 'Radite li samo u Novom Sadu?',

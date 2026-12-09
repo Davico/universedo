@@ -24,7 +24,7 @@ const cur = (h: string) => (path === h ? 'page' : undefined);
           <summary aria-current={SERVICES.some((s) => s.slug === path) ? 'page' : undefined}>Usluge</summary>
           <div class="menu">
             {SERVICES.map((s) => (
-              <a href={s.slug} aria-current={cur(s.slug)}><b>{s.name}</b><small>{s.price}</small></a>
+              <a href={s.slug} aria-current={cur(s.slug)}>{s.name}</a>
             ))}
           </div>
         </details>
